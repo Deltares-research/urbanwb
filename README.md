@@ -46,6 +46,19 @@ prek run --all-files
 
 This command can modify existing files and report pre-existing lint problems.
 
+## Continuous integration
+
+[GitHub Actions](.github/workflows/ci.yml) runs on pull requests, pushes to
+`main`, merge queues, and manual dispatch. CI tests Python 3.11 through 3.15 on
+Linux and Python 3.15 on Windows and macOS, runs all prek hooks, and builds the
+source distribution and wheel. An isolated wheel installation checks that the
+public API and parameter tables are included, without importing the source
+checkout. Test and lint jobs install the locked development dependencies.
+
+The workflow uses read-only repository permissions and requires no custom
+secrets. SonarQube integration and alignment of the legacy GitLab pipeline
+remain separate work.
+
 ## Dependency updates
 
 [Dependabot](.github/dependabot.yml) checks Python dependencies monthly and
@@ -53,3 +66,4 @@ groups version updates into a single pull request, following Ribasim's monthly
 update cadence. It uses uv to update the project dependencies and lockfile,
 including development dependencies. The configuration takes effect once it
 reaches the default branch. Updates require review and are not auto-merged.
+GitHub Actions versions are also checked monthly and grouped into a separate PR.
