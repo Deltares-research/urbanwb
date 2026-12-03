@@ -1,6 +1,8 @@
 """Backward-compatible measure parameter reader imports."""
 
-from urbanwb.config.csv_reader import read_parameter_measure_csv as read_parameter_measure_csv
+from urbanwb.config.csv_reader import (
+    read_parameter_measure_csv as read_parameter_measure_csv,
+)
 from urbanwb.config.measure_reader import read_parameter_measure
 
 if __name__ == "__main__":
