@@ -1,4 +1,4 @@
-from urbanwb.selector import soil_selector
+from urbanwb.utils.selectors import soil_selector
 
 
 class Unpaved:

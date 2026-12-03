@@ -1,5 +1,5 @@
-from urbanwb.gwlcalculator import gwlcalc
-from urbanwb.selector import et_selector, soil_selector
+from urbanwb.utils.calculators import gwlcalc
+from urbanwb.utils.selectors import et_selector, soil_selector
 
 
 class UnsaturatedZone:
