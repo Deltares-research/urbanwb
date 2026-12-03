@@ -11,3 +11,14 @@ updates:
     labels:
       - "dependencies"
       - "developer-experience"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      all-actions:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+      - "developer-experience"
