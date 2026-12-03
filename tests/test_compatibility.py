@@ -32,7 +32,11 @@ import pytest
         ),
         ("getconstants", "analysis.return_period", ("find_corresponding_T_for_array",)),
         ("gwlcalculator", "utils.calculators", ("gwlcalc",)),
-        ("read_parameter_measure", "config.csv_reader", ("read_parameter_measure_csv",)),
+        (
+            "read_parameter_measure",
+            "config.csv_reader",
+            ("read_parameter_measure_csv",),
+        ),
         ("run", "simulation.batch_runner", ("run_measures", "run_measures_exception")),
         ("run", "simulation.scenario_manager", ("run_all",)),
         (
@@ -48,10 +52,16 @@ import pytest
         ),
         ("selector", "utils.selectors", ("et_selector", "soil_selector")),
         ("setlogger", "utils.logger", ("setuplog",)),
-        ("waterbalance_checker", "analysis.balance_checker", ("water_balance_checker",)),
+        (
+            "waterbalance_checker",
+            "analysis.balance_checker",
+            ("water_balance_checker",),
+        ),
     ],
 )
-def test_legacy_reexports_survive_lint_fixes(legacy_module, implementation_module, names):
+def test_legacy_reexports_survive_lint_fixes(
+    legacy_module, implementation_module, names
+):
     legacy = import_module(f"urbanwb.{legacy_module}")
     implementation = import_module(f"urbanwb.{implementation_module}")
 
