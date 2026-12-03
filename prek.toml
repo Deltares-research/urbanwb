@@ -1,0 +1,39 @@
+#:schema https://www.schemastore.org/prek.json
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "check-added-large-files", args = ["--maxkb=10240"] },
+    { id = "check-case-conflict" },
+    { id = "check-yaml" },
+    { id = "check-toml" },
+    { id = "check-json" },
+    { id = "check-xml" },
+    { id = "check-symlinks" },
+    { id = "check-merge-conflict" },
+    { id = "detect-private-key" },
+    { id = "mixed-line-ending" },
+    { id = "fix-byte-order-marker" },
+    { id = "end-of-file-fixer" },
+    { id = "trailing-whitespace" },
+]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "ruff-check"
+name = "ruff check"
+entry = "uv run --extra dev ruff check --force-exclude"
+args = ["--fix"]
+language = "system"
+types_or = ["python", "pyi", "jupyter"]
+require_serial = true
+
+[[repos.hooks]]
+id = "ruff-format"
+name = "ruff format"
+entry = "uv run --extra dev ruff format --force-exclude"
+language = "system"
+types_or = ["python", "pyi", "jupyter"]
+require_serial = true

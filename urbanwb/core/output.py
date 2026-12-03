@@ -67,7 +67,6 @@ def save_to_csv(dyn_inp, stat1_inp, stat2_inp, output_filename, *args, save_all=
         df.to_csv(output_filename, index=True, columns=header)
 
 
-
 def batch_run_measure(
     dyn_inp,
     stat1_inp,
@@ -176,7 +175,6 @@ def batch_run_measure(
     outdir = Path(dyn_out).parent
     outdir.mkdir(parents=True, exist_ok=True)
     df.to_csv(dyn_out, index=True)
-
 
 
 def batch_run_sdf(

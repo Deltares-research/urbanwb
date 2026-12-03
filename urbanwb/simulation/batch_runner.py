@@ -1,4 +1,3 @@
-import numpy as np
 import pandas as pd
 
 from urbanwb.core.io import (
@@ -134,6 +133,7 @@ def run_measures(
 
 
 # This function implements the measure by changing the catchment properties instead of using measure parameters as input
+
 
 def run_measures_exception(
     dyn_inp,

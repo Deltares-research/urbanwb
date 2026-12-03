@@ -332,6 +332,5 @@ def read_parameter_base(arg):
     }
 
 
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     fire.Fire(read_parameter_base)

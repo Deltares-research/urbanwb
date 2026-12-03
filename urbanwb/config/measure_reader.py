@@ -1,5 +1,3 @@
-import numpy as np
-import pandas as pd
 import toml
 
 from urbanwb.config.validators import validate_measure_area, validate_measure_options

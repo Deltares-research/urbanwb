@@ -1,4 +1,6 @@
 import numpy as np
+
+
 def making_marks(precipitation):
     """Make the marks by separating rainfall events by six consecutive hours without precipitation
 
@@ -26,7 +28,6 @@ def making_marks(precipitation):
     return mark
 
 
-
 def ranking(df, x, num):
     """According to the event mark, get the sum of x for each event, and then rank the sum from highest to lowest.
 
@@ -43,7 +44,6 @@ def ranking(df, x, num):
     for i in range(num):
         rank[i] = sum(df[df.mark == i][x])
     return sorted(rank, reverse=True)
-
 
 
 def removekey(d, *keys):

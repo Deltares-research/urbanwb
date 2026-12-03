@@ -1,6 +1,8 @@
 import math
 
 from urbanwb.analysis.diagnostics import display_balance_table
+
+
 def water_balance_checker(df, dict_param, iters, verbose=False):
     """Checks whether water balance is closed both over entire area and over measure itself"""
     # check water balance over entire area:
