@@ -55,9 +55,20 @@ source distribution and wheel. An isolated wheel installation checks that the
 public API and parameter tables are included, without importing the source
 checkout. Test and lint jobs install the locked development dependencies.
 
+Tests collect line and branch coverage using pytest-cov. The Linux/Python 3.11
+job uploads the coverage report to
+[Codecov](https://app.codecov.io/gh/Deltares-research/urbanwb) using GitHub OIDC.
+Enable the repository in Codecov before the first upload; no stored Codecov
+upload token is needed. Upload errors fail CI. To collect coverage locally:
+
+```sh
+uv run --extra dev python -m pytest --cov=urbanwb --cov-branch --cov-report=term-missing --cov-report=xml
+```
+
 The workflow uses read-only repository permissions and requires no custom
-secrets. SonarQube integration and alignment of the legacy GitLab pipeline
-remain separate work.
+secrets. The test jobs additionally have permission to request an OIDC identity
+token for Codecov. SonarQube integration and alignment of the legacy GitLab
+pipeline remain separate work.
 
 ## Dependency updates
 
