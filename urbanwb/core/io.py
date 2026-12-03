@@ -31,7 +31,6 @@ def read_inputdata(dyn_inp):
     return rv
 
 
-
 def read_parameters(stat1_inp, stat2_inp):
     """Reads parameters for model initialization by calling "read_parameter_base" to read parameters from neighbourhood
     configuration file, calling "read_parameter_measure" to read parameters from measure configuration file, and
@@ -69,7 +68,6 @@ def read_parameters(stat1_inp, stat2_inp):
     }
     rv = {**parameter_base, **parameter_measure, **d}
     return rv
-
 
 
 def read_parameters_csv(
@@ -133,7 +131,6 @@ def read_parameters_csv(
     }
     rv = {**parameter_base, **parameter_measure, **d}
     return rv
-
 
 
 def read_parameters_exception(
@@ -219,7 +216,6 @@ def read_parameters_exception(
     }
     rv = {**parameter_base, **parameter_measure, **d}
     return rv
-
 
 
 def check_parameters(dict_param):

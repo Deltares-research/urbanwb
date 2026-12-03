@@ -23,7 +23,6 @@ def timer(func):
     return wrapper
 
 
-
 def running(input_data, dict_param):
     """A basic running unit, which takes the forcing from input_data and the parameters from a dictionary of parameters to
     run the simulation once and returns all the results in a dataframe. After calculation, the water balance for the

@@ -4,6 +4,8 @@ import pandas as pd
 
 from urbanwb.analysis.event_analysis import making_marks, ranking, removekey
 from urbanwb.analysis.return_period import find_corresponding_T_for_array
+
+
 def getconstants(inputfilename, num_year=30):
     """Get the constant --- Runoff frequency reduction factor averaged over several specified runoff return value.
 
@@ -30,7 +32,6 @@ def getconstants(inputfilename, num_year=30):
         for key, value in results.items():
             f.write("%s:%s\n" % (key, value))
         f.write("%s" % mean_constants)
-
 
 
 def getconstants_measures(data, num_year=30):
@@ -65,7 +66,6 @@ def getconstants_measures(data, num_year=30):
     if data[data.keys()[3]].sum() == data["Baseline"].sum():
         mean_constants = [1]
     return results, mean_constants
-
 
 
 class Analyse:
