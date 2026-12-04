@@ -1,0 +1,94 @@
+---
+title: Inputs and configuration
+---
+
+Every standard run needs a forcing CSV, a neighbourhood configuration, and a
+measure configuration. The `.ini` configuration files are TOML, not INI
+syntax. Start from the annotated
+[example inputs](https://github.com/Deltares-research/urbanwb/tree/main/examples/input)
+and keep the existing parameter names.
+
+## Forcing
+
+The CSV must have these case-sensitive column names:
+
+| Column | Meaning |
+|---|---|
+| `date` | Timestamp label for the row |
+| `P_atm` | Rainfall during the time step, $\mathrm{mm}$ |
+| `Ref.grass` | Reference grass evapotranspiration during the time step, $\mathrm{mm}$ |
+| `E_pot_OW` | Potential open-water evaporation during the time step, $\mathrm{mm}$ |
+
+Supply complete, numeric forcing values and a consistent time interval matching
+`timestep` in the neighbourhood file. The reader rejects missing values; it
+does not parse or validate the timestamps. The first row represents initial
+conditions: the simulation advances using forcing from the second row onward.
+Prepare and quality-check rainfall and evaporation externally. Long records
+are needed for credible estimates of rare events.
+
+## Neighbourhood
+
+The neighbourhood file describes the model area, surface cover, initial
+conditions, soil, groundwater, sewers, and open water. Important settings are:
+
+| Parameter | Meaning |
+|---|---|
+| `timestep` | Step length, $\mathrm{s}$ |
+| `tot_area` | Total area, $\mathrm{m^2}$ |
+| `area_type` | `0`: use fractions; `1`: use areas |
+| `pr_frac`, `cp_frac`, `op_frac`, `up_frac`, `ow_frac` | Surface fractions, summing to one when `area_type = 0` |
+| `tot_pr_area`, `tot_cp_area`, `tot_op_area`, `tot_up_area`, `tot_ow_area` | Surface areas, summing to `tot_area` when `area_type = 1` |
+| `discfrac_pr`, `discfrac_cp`, `discfrac_op` | Fractions of paved surfaces disconnected from sewers |
+| `soiltype`, `croptype` | Selectors for the bundled soil and vegetation tables |
+| `swds_frac` | Share of connected paved area assigned to stormwater drainage |
+| `gwl_t0` | Initial groundwater level, $\mathrm{m\text{-}SL}$ (metres below surface level) |
+| `storcap_ow` | Open-water reference level in $\mathrm{mm}$; divided by $1000$ to obtain $\mathrm{m\text{-}SL}$ |
+
+Use a positive open-water area for the standard conceptual model. Surface
+fractions and areas describe the full study area, while derived groundwater
+and sewer areas depend on the surface fractions and configuration. Choose
+soil, storage, infiltration, and discharge parameters appropriate to the
+study area; example values are not universal design standards.
+
+### Groundwater
+
+Set `seepage_define = 0` for a prescribed `down_seepage_flux` ($\mathrm{mm\,d^{-1}}$) or `1`
+for a head-driven exchange using `head_deep_gw` and `vc`. Drainage resistance
+`w` controls exchange with open water. `gw_bottom`, when provided, limits the
+lowest groundwater level in $\mathrm{m\text{-}SL}$.
+
+### Open-water discharge
+
+Choose exactly one of:
+
+- `q_ow_out_cap`, a fixed discharge capacity in $\mathrm{mm\,d^{-1}}$ over the total area;
+- `q_ow_out_qh`, a list of `{h, q}` points relating water level in $\mathrm{m\text{-}SL}$
+  to discharge in $\mathrm{mm\,d^{-1}}$ over the total area.
+
+With fixed discharge, the reference level is also a target and
+`q_ow_in_cap` limits supply from outside; leaving it out makes the inlet
+unlimited. With `q_ow_out_qh`, explicitly set `q_ow_in_cap = 0`: the reference
+level then describes the initial level rather than a maintained target.
+`ow_bottom` optionally limits the lowest water level.
+
+For example, replace the fixed discharge entry with:
+
+```toml
+q_ow_in_cap = 0
+q_ow_out_qh = [
+  {h = 1.0, q = 0},
+  {h = 0.5, q = 50},
+  {h = 0.0, q = 100},
+]
+```
+
+Levels are depths below the surface: a greater number means a lower water
+level. The relation interpolates between points; inspect the implementation
+when choosing behaviour outside the supplied range.
+
+## Measure
+
+A measure file is required even if no measure is used. Set
+`measure_applied = false` for a baseline simulation. When enabled, specify its
+area, contributing areas, storage layers, process switches and destinations.
+See [adaptation measures](measures.qmd).

@@ -1,0 +1,23 @@
+---
+title: Urban Water Balance
+---
+
+UrbanWB is a lumped conceptual model for water balances in urban areas. It
+simulates rainfall and evaporation across surfaces, soil, groundwater, sewers,
+open water, and optional adaptation measures. It is intended for exploring
+system behaviour and comparing scenarios, not for resolving spatial flood
+depths or replacing a detailed hydraulic model.
+
+## Start here
+
+- [Getting started](getting-started.qmd): install UrbanWB and run the example.
+- [Inputs](inputs.qmd): prepare the forcing and configuration files.
+- [Model concepts](model.qmd): understand the reservoirs and their exchanges.
+- [Adaptation measures](measures.qmd): configure measure storage and routing.
+- [Results and scenarios](analysis.qmd): interpret output and batch simulations.
+- [Reference](reference.qmd): locate the Python API and further resources.
+
+The original [Deltares public wiki](https://publicwiki.deltares.nl/spaces/AST/pages/137957361/Urban+Water+balance+model)
+provides additional background and figures. This guide is an independent
+description of the implementation in the repository; the wiki and code may
+describe different revisions.

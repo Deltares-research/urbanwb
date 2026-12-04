@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="t d">
+<title id="t">Unpaved (UP)</title>
+<desc id="d">Cross-section of a garden or grassland next to a house, a road and a pavement. It receives rainfall plus disconnected runoff from those paved surfaces. Water evaporates, infiltrates into the unsaturated zone, or runs off to a measure or to open water.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker>
+</defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
+.b{font-weight:700}.s{font-size:11.5px}.c{text-anchor:middle}
+.f{fill:none;stroke:#1f2933;stroke-width:1.8;marker-end:url(#a)}
+.fb{fill:none;stroke:#1f5fa8;stroke-width:1.8;marker-end:url(#ab)}
+.fg{fill:none;stroke:#2e7d32;stroke-width:1.8;marker-end:url(#ag)}
+</style>
+<rect width="760" height="440" fill="#fff"/>
+<rect x="10" y="10" width="490" height="280" fill="#eef6fb"/>
+<rect x="10" y="290" width="490" height="110" fill="#b5790e"/>
+<rect x="10" y="400" width="490" height="30" fill="#0e7c7b"/><text class="s" x="20" y="420" style="fill:#fff">Groundwater (GW)</text>
+<!-- neighbouring surfaces -->
+<rect x="14" y="228" width="60" height="62" fill="#aeb6bf" stroke="#1f2933"/><rect x="24" y="240" width="16" height="16" fill="#dbe9f5" stroke="#1f2933"/><rect x="48" y="240" width="16" height="16" fill="#dbe9f5" stroke="#1f2933"/>
+<text class="c b" x="44" y="278" style="font-size:15px">PR</text>
+<rect x="74" y="284" width="40" height="6" fill="#4b5563"/>
+<rect x="114" y="284" width="36" height="6" fill="#c9ced4" stroke="#1f2933"/>
+<text class="c b s" x="94" y="306" style="fill:#fff">CP</text><text class="c b s" x="132" y="306" style="fill:#fff">OP</text>
+<!-- grass -->
+<rect x="150" y="272" width="250" height="18" fill="#8fbf1f"/>
+<rect x="150" y="290" width="250" height="60" fill="#a9d33c"/>
+<text class="c b" x="275" y="326" style="font-size:26px">UP</text>
+<rect x="150" y="266" width="250" height="8" fill="#bdeefa" stroke="#1f2933" stroke-dasharray="4 3" opacity=".7"/>
+<rect x="352" y="238" width="6" height="34" fill="#6b4423"/><circle cx="355" cy="228" r="20" fill="#4f9d3a" stroke="#2e7d32"/>
+<text class="c s" x="275" y="376" style="fill:#fff">Unsaturated zone (UZ)</text>
+<!-- canal and measure -->
+<polygon points="400,290 420,360 500,360 500,290" fill="#8fd3ee" stroke="#1f2933"/><text class="c b s" x="456" y="348">OW</text>
+<rect x="430" y="200" width="50" height="50" rx="4" fill="#cfe3f7" stroke="#1f2933"/><text class="c s" x="455" y="230">Meas.</text>
+<!-- fluxes: disconnected runoff -->
+<path class="fg" d="M44 226C44 150 150 150 170 262"/><text class="s" x="52" y="140" style="fill:#2e7d32">R_pr_up</text>
+<path class="fg" d="M94 282C94 205 190 205 205 262"/><text class="s" x="112" y="198" style="fill:#2e7d32">R_cp_up</text>
+<path class="fg" d="M132 282C132 240 235 240 240 262"/><text class="s" x="168" y="236" style="fill:#2e7d32">R_op_up</text>
+<!-- atmosphere and soil -->
+<path class="f" d="M275 60V262"/><text class="c" x="275" y="52">P_atm</text>
+<path class="f" d="M320 262V60"/><text class="c" x="328" y="52">E_atm_up</text>
+<path class="f" d="M215 290V396"/><text class="s" x="224" y="344">I_up_uz</text>
+<!-- runoff to measure and open water -->
+<path class="f" d="M400 262H414V225H428"/><text class="s" x="404" y="188">R_up_meas</text>
+<path class="fb" d="M400 284H446V306"/><text class="s" x="440" y="276" style="fill:#1f5fa8">R_up_ow</text>
+<!-- legend -->
+<rect x="515" y="20" width="235" height="400" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<text class="b" x="530" y="46" style="font-size:16px">Legend</text>
+<g class="s">
+<rect x="530" y="60" width="22" height="12" fill="#a9d33c"/><text x="560" y="70"><tspan class="b">UP</tspan> unpaved (garden, grass)</text>
+<rect x="530" y="80" width="22" height="12" fill="#bdeefa" stroke="#1f2933" stroke-dasharray="4 3"/><text x="560" y="90"><tspan class="b">Fin_intstor_up</tspan> surface storage</text>
+<rect x="530" y="100" width="22" height="12" fill="#b5790e"/><text x="560" y="110"><tspan class="b">UZ</tspan> unsaturated zone</text>
+<rect x="530" y="120" width="22" height="12" fill="#8fd3ee" stroke="#1f2933"/><text x="560" y="130"><tspan class="b">OW</tspan> open water</text>
+<rect x="530" y="140" width="22" height="12" rx="3" fill="#cfe3f7" stroke="#1f2933"/><text x="560" y="150"><tspan class="b">Meas.</tspan> measure</text>
+<rect x="530" y="160" width="22" height="12" fill="#aeb6bf" stroke="#1f2933"/><text x="560" y="170"><tspan class="b">PR, CP, OP</tspan> paved surfaces</text>
+<line x1="530" y1="192" x2="552" y2="192" stroke="#1f2933" stroke-width="3"/><text x="560" y="196"><tspan class="b">P_atm, E_atm_up, I_up_uz</tspan></text>
+<line x1="530" y1="212" x2="552" y2="212" stroke="#2e7d32" stroke-width="3"/><text x="560" y="216"><tspan class="b">R_pr_up, R_cp_up, R_op_up</tspan></text>
+<text x="560" y="231">disconnected runoff onto UP</text>
+<line x1="530" y1="250" x2="552" y2="250" stroke="#1f2933" stroke-width="3"/><text x="560" y="254"><tspan class="b">R_up_meas</tspan> runoff to measure</text>
+<line x1="530" y1="270" x2="552" y2="270" stroke="#1f5fa8" stroke-width="3"/><text x="560" y="274"><tspan class="b">R_up_ow</tspan> runoff to open water</text>
+</g>
+<text class="s" x="530" y="312">Evaporation and infiltration share</text>
+<text class="s" x="530" y="328">the surface water; only the excess</text>
+<text class="s" x="530" y="344">above capacity runs off.</text>
+</svg>

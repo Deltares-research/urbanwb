@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="t d">
+<title id="t">Bioswale and green roof as a three-layer measure</title>
+<desc id="d">Left: cross-section of a bioswale beside a street, with vegetated soil, a growing medium, a gravel drainage layer and a perforated drain. Right: its conceptualisation as three layers. Surface overflow and bottom overflow are uncontrolled runoff to the stormwater system; controlled runoff or percolation leaves the bottom layer. A green roof has the same structure but drains to the sewer.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker>
+<pattern id="gv" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#9aa5b1"/><circle cx="8" cy="8" r="2" fill="#7b8794"/></pattern>
+</defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
+.b{font-weight:700}.s{font-size:11.5px}.c{text-anchor:middle}
+.f{fill:none;stroke:#1f2933;stroke-width:1.8;marker-end:url(#a)}
+.fb{fill:none;stroke:#1f5fa8;stroke-width:1.8;marker-end:url(#ab)}
+</style>
+<rect width="760" height="470" fill="#fff"/>
+<text class="b" x="20" y="26" style="font-size:15px">Physical bioswale</text><text class="b" x="400" y="26" style="font-size:15px">Conceptualisation</text>
+<rect x="10" y="40" width="360" height="290" fill="#eef6fb"/>
+<!-- street and curb -->
+<rect x="10" y="150" width="90" height="14" fill="#4b5563"/><rect x="96" y="144" width="10" height="20" fill="#9aa5b1" stroke="#1f2933"/>
+<path d="M14 142v-10q0-5 5-5h14l8-12h28l8 12h6q5 0 5 5v10z" fill="#d97706" stroke="#1f2933" transform="translate(0 4)"/>
+<circle cx="30" cy="150" r="6" fill="#1f2933"/><circle cx="66" cy="150" r="6" fill="#1f2933"/>
+<!-- soil and swale -->
+<rect x="10" y="164" width="360" height="166" fill="#b5790e"/>
+<polygon points="106,164 130,200 310,200 334,164" fill="#eef6fb"/>
+<!-- layers in the swale -->
+<polygon points="106,164 130,200 310,200 334,164 334,172 310,206 130,206 106,172" fill="#8fbf1f"/>
+<rect x="130" y="206" width="180" height="40" fill="#5a3a1a"/>
+<rect x="130" y="246" width="180" height="54" fill="url(#gv)" stroke="#1f2933"/>
+<circle cx="220" cy="286" r="7" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<g stroke="#2e7d32" stroke-width="2.5" fill="none"><path d="M150 196v-24M160 198v-18M175 198v-26M200 198v-20M225 198v-26M250 198v-18M270 198v-24M290 198v-18"/></g>
+<text class="c s" x="220" y="230" style="fill:#fff">growing medium</text>
+<text class="s" x="140" y="322">gravel drainage layer with perforated drain</text>
+<path class="fb" d="M66 156Q95 150 125 190"/><text class="s" x="22" y="108" style="fill:#1f5fa8">inflow runoff</text>
+<path class="f" d="M220 70V160"/><text class="c" x="220" y="62">P_atm</text>
+<path class="f" d="M262 160V70"/><text class="c" x="272" y="62">E</text>
+<path class="f" d="M310 262H350"/><text class="s" x="316" y="250" style="fill:#fff">controlled</text><text class="s" x="316" y="278" style="fill:#fff">runoff</text>
+<!-- conceptual -->
+<rect x="400" y="80" width="210" height="44" fill="#bdeefa" stroke="#1f2933" stroke-width="1.8"/><text class="c s" x="505" y="100">Surface interception</text><text class="c s" x="505" y="115">layer (1)</text>
+<rect x="400" y="124" width="210" height="64" fill="#c9a36b" stroke="#1f2933" stroke-width="1.8"/><text class="c s" x="505" y="150">Growing medium: top</text><text class="c s" x="505" y="166">storage layer (2)</text>
+<rect x="400" y="188" width="210" height="80" fill="#9fb8d6" stroke="#1f2933" stroke-width="1.8"/><text class="c s" x="505" y="222">Drainage layer: bottom</text><text class="c s" x="505" y="238">storage layer (3)</text>
+<path class="f" d="M450 46V78"/><text class="s" x="400" y="40">P_atm + inflow runoff</text>
+<path class="f" d="M610 100H650"/><text class="s" x="656" y="104">surface overflow</text>
+<path class="f" d="M610 222H650"/><text class="s" x="656" y="226">bottom overflow</text>
+<path class="f" d="M505 268V300"/><text class="s" x="514" y="296">percolation or controlled</text><text class="s" x="514" y="310">runoff to GW (bioswale)</text>
+<text class="s" x="656" y="118">to SWDS</text><text class="s" x="656" y="240">to SWDS</text>
+<text class="s" x="404" y="338">ET: transpiration from the growing medium</text>
+<!-- legend -->
+<rect x="20" y="352" width="720" height="104" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<text class="b" x="34" y="374" style="font-size:15px">Legend</text>
+<rect x="34" y="386" width="20" height="12" fill="#8fbf1f"/><text class="s" x="60" y="396">Vegetated surface</text>
+<rect x="190" y="386" width="20" height="12" fill="#5a3a1a"/><text class="s" x="216" y="396">Growing medium</text>
+<rect x="340" y="386" width="20" height="12" fill="url(#gv)" stroke="#1f2933"/><text class="s" x="366" y="396">Gravel drainage layer</text>
+<text class="s" x="34" y="418">Uncontrolled runoff (surface and bottom overflow) goes to the stormwater system. A green roof is modelled the same way,</text>
+<text class="s" x="34" y="434">but its controlled runoff goes to the sewer instead of groundwater, and no surface ponding is allowed.</text>
+<text class="s" x="34" y="450">Conceptual redrawing for this documentation.</text>
+</svg>

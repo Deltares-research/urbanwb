@@ -1,0 +1,28 @@
+---
+title: Reference
+---
+
+## Entry points
+
+| Purpose | Implementation |
+|---|---|
+| Command line and compatibility exports | [`urbanwb.main`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/main.py) |
+| Forcing and parameter loading | [`urbanwb.core.io`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/core/io.py) |
+| Model assembly and time step | [`urbanwb.core.model`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/core/model.py) |
+| Running and balance checks | [`urbanwb.core.runner`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/core/runner.py) |
+| CSV output and batches | [`urbanwb.core.output`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/core/output.py) |
+| Configuration readers and validation | [`urbanwb.config`](https://github.com/Deltares-research/urbanwb/tree/main/urbanwb/config) |
+| Water balance and event analysis | [`urbanwb.analysis`](https://github.com/Deltares-research/urbanwb/tree/main/urbanwb/analysis) |
+| Shared helpers | [`urbanwb.utils`](https://github.com/Deltares-research/urbanwb/tree/main/urbanwb/utils) |
+
+The legacy top-level imports remain available. Component classes and their
+method arguments are described in the Python source and docstrings. The
+annotated [example configuration files](https://github.com/Deltares-research/urbanwb/tree/main/examples/input)
+are the starting point for individual parameters and units.
+
+## Further reading
+
+The [original public wiki](https://publicwiki.deltares.nl/spaces/AST/pages/137957361/Urban+Water+balance+model)
+contains historical explanations, diagrams, and references on evaporation,
+soil water and urban adaptation. Verify applicability and reuse rights for
+any material used outside this guide.

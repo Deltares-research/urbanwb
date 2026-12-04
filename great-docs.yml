@@ -1,0 +1,30 @@
+display_name: UrbanWB
+parser: google
+dynamic: false
+user_guide: docs/user_guide
+site_url: https://deltares-research.github.io/urbanwb/
+sections:
+  - title: Contributing
+    dir: docs/contributing
+    navbar_after: Reference
+source:
+  branch: main
+reference:
+  - title: Model execution
+    contents:
+      - main.UrbanwbModel
+      - main.running
+      - main.save_to_csv
+      - main.batch_run_sdf
+      - main.batch_run_measure
+  - title: Model components
+    contents:
+      - pavedroof.PavedRoof
+      - closedpaved.ClosedPaved
+      - openpaved.OpenPaved
+      - unpaved.Unpaved
+      - unsaturatedzone.UnsaturatedZone
+      - groundwater.Groundwater
+      - sewersystem.SewerSystem
+      - openwater.OpenWater
+      - measure.Measure

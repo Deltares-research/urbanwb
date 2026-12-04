@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="t d">
+<title id="t">Groundwater (GW)</title>
+<desc id="d">Cross-section of the shallow aquifer. Percolation from open pavement, the unsaturated zone and measures recharges it. It drains laterally to open water through a drainage resistance w and seeps to deep groundwater through a semi-pervious layer with vertical resistance vc.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+<pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#6b7785" stroke-width="2"/></pattern>
+</defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
+.b{font-weight:700}.s{font-size:11.5px}.c{text-anchor:middle}
+.f{fill:none;stroke:#1f2933;stroke-width:1.8;marker-end:url(#a)}
+</style>
+<rect width="760" height="440" fill="#fff"/>
+<rect x="10" y="10" width="490" height="120" fill="#eef6fb"/>
+<rect x="10" y="130" width="490" height="90" fill="#b5790e"/>
+<text class="s" x="20" y="150" style="fill:#fff">Unsaturated zone</text>
+<rect x="10" y="215" width="490" height="95" fill="#0e7c7b"/>
+<rect x="10" y="310" width="490" height="26" fill="url(#h)" stroke="#6b7785"/>
+<rect x="10" y="336" width="490" height="84" fill="#0a4f55"/>
+<path d="M10 215H340M440 215H500" stroke="#bdeefa" stroke-width="2.5" stroke-dasharray="7 4"/>
+<text class="s" x="20" y="232" style="fill:#fff">Water table (head h)</text>
+<text class="c b" x="170" y="278" style="font-size:24px;fill:#fff">GW</text>
+<text class="s" x="20" y="362" style="fill:#fff">Deep groundwater (head H)</text>
+<text class="s b" x="20" y="328">Semi-pervious layer</text>
+<rect x="20" y="118" width="80" height="12" fill="#c9ced4" stroke="#1f2933"/><text class="c s" x="60" y="110">OP</text>
+<rect x="120" y="96" width="36" height="34" rx="4" fill="#cfe3f7" stroke="#1f2933"/><text class="c s" x="138" y="90">Meas.</text>
+<rect x="180" y="122" width="130" height="8" fill="#8fbf1f"/><text class="c s" x="245" y="110">UP / UZ</text>
+<polygon points="340,130 355,200 430,200 445,130" fill="#8fd3ee" stroke="#1f2933"/><text class="c s" x="392" y="170">Open water</text>
+<path class="f" d="M60 132V212"/><text class="s" transform="translate(52 205) rotate(-90)" style="fill:#fff">P_op_gw</text>
+<path class="f" d="M138 132V212"/><text class="s" transform="translate(130 205) rotate(-90)" style="fill:#fff">R_meas_gw</text>
+<path class="f" d="M245 132V212"/><text class="s" transform="translate(237 205) rotate(-90)" style="fill:#fff">P_uz_gw</text>
+<path class="f" d="M310 250Q350 245 385 204"/><text class="s" x="318" y="270" style="fill:#fff">D_gw_ow, w</text>
+<path class="f" d="M300 285V395"/><text class="s" x="308" y="388" style="fill:#fff">S_gw_out, vc</text>
+<rect x="515" y="20" width="235" height="400" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<text class="b" x="530" y="46" style="font-size:16px">Legend</text>
+<g class="s">
+<rect x="530" y="60" width="22" height="12" fill="#0e7c7b"/><text x="560" y="70"><tspan class="b">GW</tspan> shallow groundwater</text>
+<rect x="530" y="80" width="22" height="12" fill="#0a4f55"/><text x="560" y="90">Deep groundwater</text>
+<rect x="530" y="100" width="22" height="12" fill="url(#h)" stroke="#6b7785"/><text x="560" y="110">Semi-pervious layer</text>
+<rect x="530" y="120" width="22" height="12" fill="#b5790e"/><text x="560" y="130"><tspan class="b">UZ</tspan> unsaturated zone</text>
+<rect x="530" y="140" width="22" height="12" fill="#8fd3ee" stroke="#1f2933"/><text x="560" y="150"><tspan class="b">OW</tspan> open water</text>
+<rect x="530" y="160" width="22" height="12" rx="3" fill="#cfe3f7" stroke="#1f2933"/><text x="560" y="170"><tspan class="b">Meas.</tspan> measure</text>
+<line x1="530" y1="192" x2="552" y2="192" stroke="#1f2933" stroke-width="3"/><text x="560" y="196"><tspan class="b">P_op_gw, P_uz_gw</tspan> percolation</text>
+<text x="560" y="211"><tspan class="b">R_meas_gw</tspan> measure runoff</text>
+<text x="560" y="228"><tspan class="b">S_gw_out</tspan> seepage to deep GW</text>
+<text x="560" y="245"><tspan class="b">D_gw_ow</tspan> drainage to OW</text>
+<text x="530" y="270"><tspan class="b">w</tspan> drainage resistance GW to OW</text>
+<text x="530" y="287"><tspan class="b">vc</tspan> vertical resistance to deep GW</text>
+</g>
+<text class="s" x="530" y="318">Flux directions can reverse:</text>
+<text class="s" x="530" y="334">capillary rise, and upward seepage.</text>
+<text class="s" x="530" y="354">Seepage is a fixed flux or driven by</text>
+<text class="s" x="530" y="370">the head difference (H - h) / vc.</text>
+<text class="s" x="530" y="390">Levels are metres below surface (m-SL).</text>
+</svg>

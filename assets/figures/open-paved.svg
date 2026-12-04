@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="t d">
+<title id="t">Open paved (OP)</title>
+<desc id="d">Cross-section of permeable pavement. Rainfall fills an interception layer; once it is full, water percolates through the pavement directly to groundwater, bypassing the unsaturated zone. Excess runs off to sewers, unpaved land, or a measure.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker>
+<pattern id="gr" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#7b8794"/><circle cx="6" cy="6" r="1.3" fill="#7b8794"/></pattern>
+</defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
+.b{font-weight:700}.s{font-size:11.5px}.c{text-anchor:middle}
+.f{fill:none;stroke:#1f2933;stroke-width:1.8;marker-end:url(#a)}
+.fb{fill:none;stroke:#1f5fa8;stroke-width:1.8;marker-end:url(#ab)}
+.fr{fill:none;stroke:#c0392b;stroke-width:1.8;marker-end:url(#ar)}
+.fg{fill:none;stroke:#2e7d32;stroke-width:1.8;marker-end:url(#ag)}
+</style>
+<rect width="760" height="440" fill="#fff"/>
+<rect x="10" y="10" width="490" height="270" fill="#eef6fb"/>
+<rect x="10" y="280" width="490" height="120" fill="#c9a36b"/>
+<rect x="10" y="400" width="490" height="30" fill="#0e7c7b"/><text class="s" x="20" y="420" style="fill:#fff">Groundwater (GW)</text>
+<rect x="340" y="274" width="70" height="8" fill="#8fbf1f"/>
+<circle cx="60" cy="342" r="24" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="2"/><text class="c b s" x="60" y="346">SWDS</text>
+<circle cx="125" cy="342" r="24" fill="#f6d5d1" stroke="#c0392b" stroke-width="2"/><text class="c b s" x="125" y="346">MSS</text>
+<rect x="150" y="296" width="180" height="64" fill="url(#gr)" stroke="#1f2933" stroke-width="1.5"/>
+<g fill="#c9ced4" stroke="#1f2933">
+<rect x="150" y="280" width="36" height="16"/><rect x="188" y="280" width="36" height="16"/><rect x="226" y="280" width="36" height="16"/><rect x="264" y="280" width="36" height="16"/><rect x="302" y="280" width="28" height="16"/>
+</g>
+<text class="c b" x="240" y="336" style="font-size:26px">OP</text>
+<rect x="150" y="272" width="180" height="8" fill="#bdeefa" stroke="#1f2933" stroke-dasharray="4 3" opacity=".7"/>
+<text class="s" x="22" y="212">Intstor_op</text>
+<line x1="75" y1="216" x2="215" y2="274" stroke="#1f2933" stroke-dasharray="3 3"/>
+<path class="f" d="M265 42V266"/><text class="c" x="265" y="34">P_atm</text>
+<path class="f" d="M330 266V42"/><text class="c" x="340" y="34">E_atm_op</text>
+<path class="f" d="M240 360V396"/><text class="s" x="248" y="384" style="fill:#fff">P_op_gw</text>
+<path class="fb" d="M150 276H60V317"/><text class="s" transform="translate(52 300) rotate(-90)">R_op_swds</text>
+<path class="fr" d="M150 281H125V317"/><text class="s" transform="translate(118 300) rotate(-90)">R_op_mss</text>
+<path class="fg" d="M330 277H360"/><text class="s" x="336" y="268">R_op_up</text>
+<path class="f" d="M330 268V206H455V222"/><text class="s" x="338" y="198">R_op_meas</text>
+<rect x="435" y="224" width="40" height="56" rx="4" fill="#cfe3f7" stroke="#1f2933"/>
+<text class="c s" x="455" y="256">Meas.</text>
+<rect x="515" y="20" width="235" height="400" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<text class="b" x="530" y="46" style="font-size:16px">Legend</text>
+<g class="s">
+<rect x="530" y="60" width="22" height="12" fill="#c9ced4" stroke="#1f2933"/><text x="560" y="70"><tspan class="b">OP</tspan> open (permeable) paved</text>
+<rect x="530" y="80" width="22" height="12" fill="#bdeefa" stroke="#1f2933" stroke-dasharray="4 3"/><text x="560" y="90"><tspan class="b">Intstor_op</tspan> interception layer</text>
+<rect x="530" y="100" width="22" height="12" fill="url(#gr)" stroke="#1f2933"/><text x="560" y="110">Permeable base</text>
+<rect x="530" y="120" width="22" height="12" fill="#0e7c7b"/><text x="560" y="130"><tspan class="b">GW</tspan> groundwater</text>
+<rect x="530" y="140" width="22" height="12" fill="#8fbf1f"/><text x="560" y="150"><tspan class="b">UP</tspan> unpaved</text>
+<rect x="530" y="160" width="22" height="12" rx="3" fill="#cfe3f7" stroke="#1f2933"/><text x="560" y="170"><tspan class="b">Meas.</tspan> measure</text>
+<circle cx="541" cy="186" r="6" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="2"/><text x="560" y="190"><tspan class="b">SWDS</tspan> stormwater drainage</text>
+<circle cx="541" cy="206" r="6" fill="#f6d5d1" stroke="#c0392b" stroke-width="2"/><text x="560" y="210"><tspan class="b">MSS</tspan> mixed sewer system</text>
+<line x1="530" y1="230" x2="552" y2="230" stroke="#1f2933" stroke-width="3"/><text x="560" y="234"><tspan class="b">P_atm, E_atm_op</tspan> rain, evap.</text>
+<line x1="530" y1="248" x2="552" y2="248" stroke="#1f2933" stroke-width="3"/><text x="560" y="252"><tspan class="b">P_op_gw</tspan> percolation to GW</text>
+<line x1="530" y1="266" x2="552" y2="266" stroke="#1f5fa8" stroke-width="3"/><text x="560" y="270"><tspan class="b">R_op_swds</tspan> runoff to SWDS</text>
+<line x1="530" y1="284" x2="552" y2="284" stroke="#c0392b" stroke-width="3"/><text x="560" y="288"><tspan class="b">R_op_mss</tspan> runoff to MSS</text>
+<line x1="530" y1="302" x2="552" y2="302" stroke="#2e7d32" stroke-width="3"/><text x="560" y="306"><tspan class="b">R_op_up</tspan> runoff to unpaved</text>
+<line x1="530" y1="320" x2="552" y2="320" stroke="#1f2933" stroke-width="3"/><text x="560" y="324"><tspan class="b">R_op_meas</tspan> runoff to measure</text>
+</g>
+<text class="s" x="530" y="352">Infiltration starts once the</text>
+<text class="s" x="530" y="368">interception layer is full and</text>
+<text class="s" x="530" y="384">bypasses the unsaturated zone.</text>
+</svg>

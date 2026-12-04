@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Urban Water Balance"
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{ name = "Wenxing Zhang", email = "w.x.zhang93@gmail.com" }]
+authors = [{ name = "Deltares" }]
 license = { text = "MIT" }
 keywords = ["urban", "water", "balance", "modeling"]
 classifiers = [
@@ -36,6 +36,9 @@ dev = [
  "pytest",
  "pytest-cov",
  "ruff",
+]
+docs = [
+ "great-docs==0.17.0",
 ]
 
 [project.urls]

@@ -68,6 +68,17 @@ instance/
 # Sphinx documentation
 docs/_build/
 
+# Great Docs and Quarto documentation
+/great-docs/
+/_freeze/
+docs/_site/
+docs/.quarto/
+docs/.gitignore
+docs/user_guide/.gitignore
+
+# Local model run output
+/results/
+
 # PyBuilder
 target/
 

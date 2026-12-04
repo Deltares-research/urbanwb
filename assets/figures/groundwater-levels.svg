@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="t d">
+<title id="t">Groundwater level calculation</title>
+<desc id="d">Cross-section showing the levels used to compute the groundwater level h(t), all measured downward from the surface level: the groundwater level h, the open water level PP and the head H of the deep groundwater. Percolation P recharges the shallow aquifer from above. Seepage qs flows down through a semi-pervious layer with resistance c, driven by the difference between H and h. Drainage qd flows to the open water through a resistance w, driven by the difference between PP and h.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+<pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#6b7785" stroke-width="2"/></pattern>
+</defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
+.b{font-weight:700}.s{font-size:11.5px}.c{text-anchor:middle}.w{fill:#fff}
+.f{fill:none;stroke:#1f2933;stroke-width:1.8;marker-end:url(#a)}
+.fw{fill:none;stroke:#fff;stroke-width:1.8;marker-end:url(#aw)}
+.dim{stroke:#1f2933;stroke-width:1.4;fill:none}
+</style>
+<rect width="760" height="440" fill="#fff"/>
+<rect x="10" y="10" width="490" height="100" fill="#eef6fb"/>
+<rect x="10" y="110" width="490" height="60" fill="#b5790e"/>
+<rect x="10" y="170" width="490" height="90" fill="#0e7c7b"/>
+<rect x="10" y="260" width="490" height="26" fill="url(#h)" stroke="#6b7785"/>
+<rect x="10" y="286" width="490" height="134" fill="#0a4f55"/>
+<rect x="10" y="104" width="490" height="6" fill="#8fbf1f"/>
+<!-- ditch -->
+<polygon points="350,110 365,245 455,245 470,110" fill="#eef6fb" stroke="none"/>
+<polygon points="356,215 362,245 458,245 464,215" fill="#8fd3ee" stroke="#1f2933"/>
+<path d="M356 215H464" stroke="#1f5fa8" stroke-width="2"/>
+<path d="M350 110L365 245M470 110L455 245" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<text class="c s" x="410" y="236">open water</text>
+<!-- level lines -->
+<path d="M104 170H346" stroke="#bdeefa" stroke-width="2.5" stroke-dasharray="7 4"/>
+<path d="M104 300H498" stroke="#bdeefa" stroke-width="2" stroke-dasharray="7 4"/>
+<path d="M356 215H498" stroke="#1f2933" stroke-width="0" fill="none"/>
+<!-- dimension lines from the surface level -->
+<path class="dim" d="M32 110V170M26 110H38M26 170H38"/>
+<path class="dim" d="M62 110V215M56 110H68M56 215H68"/>
+<path class="dim" d="M92 110V300M86 110H98M86 300H98"/>
+<text class="s b w" x="14" y="150">h</text>
+<text class="s b w" x="44" y="198">PP</text>
+<text class="s b w" x="74" y="236">H</text>
+<text class="s" x="104" y="104" style="fill:#1f2933">Surface level (SL)</text>
+<text class="s w" x="104" y="164">groundwater level h(t)</text>
+<text class="s w" x="104" y="316">head of deep groundwater H</text>
+<!-- layers labels -->
+<text class="s w" x="104" y="140">unsaturated zone</text>
+<text class="s w" x="104" y="196">shallow aquifer (storage coefficient &#956;)</text>
+<text class="s b" x="104" y="277" style="fill:#1f2933">semi-pervious layer (resistance c)</text>
+<text class="s w" x="104" y="344">deep groundwater</text>
+<!-- fluxes -->
+<path class="f" d="M270 40V166"/><text class="s" x="280" y="60">P</text>
+<path class="f" d="M315 40V166"/>
+<path class="fw" d="M290 240V330"/><text class="s w" x="300" y="324" style="font-size:12.5px">q<tspan dy="3" style="font-size:9px;fill:#fff">s</tspan><tspan dy="-3">: seepage</tspan></text>
+<path class="fw" d="M300 206Q330 205 352 214"/><text class="s w" x="236" y="226">q<tspan dy="3" style="font-size:9px;fill:#fff">d</tspan><tspan dy="-3"> (resistance w)</tspan></text>
+<!-- legend -->
+<rect x="515" y="20" width="235" height="400" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<text class="b" x="530" y="46" style="font-size:16px">Legend</text>
+<g class="s">
+<rect x="530" y="60" width="22" height="12" fill="#b5790e"/><text x="560" y="70">Unsaturated zone</text>
+<rect x="530" y="80" width="22" height="12" fill="#0e7c7b"/><text x="560" y="90">Shallow aquifer (GW)</text>
+<rect x="530" y="100" width="22" height="12" fill="url(#h)" stroke="#6b7785"/><text x="560" y="110">Semi-pervious layer</text>
+<rect x="530" y="120" width="22" height="12" fill="#0a4f55"/><text x="560" y="130">Deep groundwater</text>
+<rect x="530" y="140" width="22" height="12" fill="#8fd3ee" stroke="#1f2933"/><text x="560" y="150">Open water (level PP)</text>
+<line x1="530" y1="168" x2="552" y2="168" stroke="#1f2933" stroke-width="3"/><text x="560" y="172">Flux</text>
+<line x1="530" y1="186" x2="552" y2="186" stroke="#1f2933" stroke-width="1.5"/><text x="560" y="190">Depth below surface</text>
+<line x1="530" y1="204" x2="552" y2="204" stroke="#bdeefa" stroke-width="3" stroke-dasharray="6 3"/><text x="560" y="208">Water level</text>
+<text x="530" y="236"><tspan class="b">h</tspan> groundwater level [m-SL]</text>
+<text x="530" y="253"><tspan class="b">PP</tspan> open water level [m-SL]</text>
+<text x="530" y="270"><tspan class="b">H</tspan> deep groundwater head [m-SL]</text>
+<text x="530" y="287"><tspan class="b">P</tspan> percolation [m d<tspan dy="-5" style="font-size:9px">&#8722;1</tspan><tspan dy="5">]</tspan></text>
+<text x="530" y="304"><tspan class="b">q</tspan><tspan dy="3" style="font-size:9px">s</tspan><tspan dy="-3"> = (H &#8722; h) / c</tspan> seepage</text>
+<text x="530" y="321"><tspan class="b">q</tspan><tspan dy="3" style="font-size:9px">d</tspan><tspan dy="-3"> = (PP &#8722; h) / w</tspan> drainage</text>
+<text x="530" y="346">Levels are measured downward from</text>
+<text x="530" y="362">the surface, so a larger value is a</text>
+<text x="530" y="378">deeper level. Flows can reverse.</text>
+</g>
+</svg>

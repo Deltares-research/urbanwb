@@ -1,0 +1,60 @@
+---
+title: Getting started
+---
+
+## Installation
+
+UrbanWB requires Python 3.11 or newer. From a checkout of the
+[repository](https://github.com/Deltares-research/urbanwb), install it in a
+virtual environment:
+
+```sh
+python -m pip install -e .
+```
+
+For development, the repository README describes the locked uv environment,
+tests, and hooks.
+
+## Run the example
+
+From the repository root, run:
+
+```sh
+python -m urbanwb.main save_to_csv examples/input/ep_ts.csv examples/input/ep_neighbourhood.ini examples/input/ep_measure.ini results/example.csv
+```
+
+The command reads three inputs and writes the calculated time series to
+`results/example.csv`. A log alongside the CSV contains water-balance
+statistics and any warnings. The example uses an enabled measure; set
+`measure_applied = false` in a copy of the measure file for a run without it.
+See [inputs](inputs.qmd) before substituting your own data.
+
+To select only particular model variables, append their names and disable
+the default all-variable output:
+
+```sh
+python -m urbanwb.main save_to_csv examples/input/ep_ts.csv examples/input/ep_neighbourhood.ini examples/input/ep_measure.ini results/selected.csv owl r_pr_swds theta_uz --save_all=False
+```
+
+The selected output also includes date and forcing columns. The
+[example scripts](https://github.com/Deltares-research/urbanwb/tree/main/examples/test)
+show further command-line operations.
+
+## Run from Python
+
+```python
+from urbanwb.core.io import read_inputdata, read_parameters
+from urbanwb.core.runner import running
+
+forcing = read_inputdata("examples/input/ep_ts.csv")
+parameters = read_parameters(
+    "examples/input/ep_neighbourhood.ini",
+    "examples/input/ep_measure.ini",
+)
+results, balance = running(forcing, parameters)
+print(results[["Date", "owl", "gwl"]].tail())
+```
+
+Run this example from the repository root. `results` is a pandas DataFrame and
+`balance` contains the balance statistics and warnings. Review the warnings
+and outputs before interpreting the simulation.

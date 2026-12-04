@@ -1,0 +1,64 @@
+---
+title: Adaptation measures
+---
+
+The measure component is a configurable representation of storage and
+drainage, rather than a catalogue of preset designs. Use engineering judgement
+to translate a proposed intervention into layers, capacities, contributing
+areas and outlets. The figures are original schematic drawings made for this
+documentation, not copies of the earlier wiki figures.
+
+## Areas
+
+`tot_meas_area` is the footprint of the measure. Component-specific
+`*_meas_area` values describe the affected areas; the implementation checks
+the measure footprint against the surface component areas. In contrast,
+`*_meas_inflow_area` describes the areas contributing runoff to the measure.
+These concepts need not be equal. Ensure that the areas and routing are
+physically consistent with the neighbourhood configuration.
+
+For example, a measure occupying part of a paved area may receive runoff
+from a larger contributing paved area. Review the resulting balance and
+test the setup with simple rainfall events before using it for decisions.
+
+![Measure footprint and contributing (inflow) area, illustrated for open paved (OP).](../assets/figures/measure-inflow-area.svg){fig-alt="Two bars representing a strip of open paved area. In the first, a small green measure footprint sits in the middle. In the second, a wider blue inflow area surrounds the footprint, with grey paved area at the ends that does not drain to the measure."}
+
+## Layers and processes
+
+Set `num_stor_lvl` to 1, 2, or 3:
+
+1. An interception layer.
+2. An interception layer and bottom storage.
+3. An interception layer, top storage and bottom storage.
+
+`runoff_to_stor_layer` selects the interception layer (`1`) or bottom layer
+(`3`) for incoming runoff. Layer capacities and initial storage are specified
+in $\mathrm{mm}$. Process switches control evaporation, transpiration,
+infiltration, and drainage. Bottom-layer discharge can be specified as a
+capacity or through a level and resistance. `greenroof_type_measure` selects
+the specialised green-roof calculation.
+
+![The one-, two- and three-layer structures of a measure.](../assets/figures/measure-layers.svg){fig-alt="Three stacks of boxes: one interception layer; an interception layer above a bottom storage layer; and an interception layer above a top storage layer above a bottom storage layer. Arrows show precipitation in, evaporation out, and overflow or controlled outflow."}
+
+The `surf_runoff_meas_*`, `ctrl_runoff_meas_*`, and `overflow_meas_*`
+switches determine the destinations of surface runoff, controlled runoff,
+and overflow respectively. Check the choices for OW, UZ, GW, SWDS, MSS and
+outside water against the intended design.
+
+The [example measure file](https://github.com/Deltares-research/urbanwb/blob/main/examples/input/ep_measure.ini)
+documents the available settings and units. For a baseline, retain the file
+but set `measure_applied = false`. When a measure is disabled the reader
+sets its associated areas to zero.
+
+## Conceptual examples
+
+A surface storage intervention can be represented with one layer and an
+appropriate interception capacity and outlet. A pond-like installation can
+use a bottom store and controlled discharge. A vegetated installation can
+use three layers to distinguish surface interception, a growing medium and
+underlying storage. These are conceptual starting points, not calibrated
+designs; check the process switches, routing and mass balance for each case.
+
+![A wet pond as a two-layer measure: a physical cross-section and its conceptualisation.](../assets/figures/wet-pond.svg){fig-alt="Left, a cross-section of a pond with a sealed bottom, an overflow and a controlled outlet at the drainage level. Right, the same pond as a pseudo interception layer above a bottom storage layer with a drainage level, controlled runoff and overflow."}
+
+![A bioswale as a three-layer measure: a physical cross-section and its conceptualisation. A green roof uses the same structure.](../assets/figures/bioswale.svg){fig-alt="Left, a cross-section of a vegetated swale beside a street, with a growing medium above a gravel drainage layer and a perforated drain. Right, the three layers with surface overflow, bottom overflow and controlled runoff or percolation."}

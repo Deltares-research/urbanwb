@@ -1,0 +1,59 @@
+---
+title: Results and scenarios
+---
+
+## Single-run output
+
+`save_to_csv` writes a row for each input row, including the initial state.
+Forcing columns are followed by component states and fluxes. Examples include:
+
+| Output | Meaning |
+|---|---|
+| `owl`, `gwl` | Open-water and groundwater levels, m below surface |
+| `theta_uz` | Root-zone water storage |
+| `r_pr_swds` | Runoff from paved roof to stormwater drainage |
+| `q_swds_ow`, `q_mss_ow` | Sewer discharges to open water |
+| `so_swds_ow`, `so_mss_ow` | Sewer overflow to open water |
+| `q_ow_out` | Open-water exchange with the outside |
+| `q_meas_swds` | Measure outflow to stormwater drainage |
+
+Check the log's model and measure water balances, including any warnings.
+Values from different components are not necessarily expressed over the same
+area. Initial-state rows contain missing values for fluxes that have not yet
+been calculated.
+
+## Compare discharge capacities
+
+`batch_run_sdf` runs a baseline and a range of fixed open-water discharge
+capacities, then exports ranked storage heights. From the repository root:
+
+```sh
+python -m urbanwb.main batch_run_sdf examples/input/ep_ts.csv examples/input/ep_neighbourhood.ini examples/input/ep_measure.ini results/sdf.csv --q_list="[4,5]" --baseline_q=3
+```
+
+Capacities are in $\mathrm{mm\,d^{-1}}$ over the total model area. Without `baseline_q`, the
+code uses mean daily rainfall. `arithmetic_progression=True` interprets
+`q_list` as a start, stop and number of steps. The baseline run determines
+event boundaries, which are reused across capacity scenarios. Review those
+boundaries and the source before applying the output to frequency analysis.
+This method is intended for fixed discharge capacities, not a Q(h) setup.
+
+The ranked event heights can be related to an empirical return period
+`T = N / r`, where $N$ is the record length in $\mathrm{yr}$ and $r$ is the rank, which starts at one for the largest
+event. A short record gives weak information about rare events; extrapolation
+adds further uncertainty. The [SDF example](sdf-example.qmd) runs this
+workflow on the example inputs and plots the results.
+
+## Compare measure settings
+
+`batch_run_measure` varies one parameter, or paired values of two parameters,
+and adds a no-measure baseline. For example:
+
+```sh
+python -m urbanwb.main batch_run_measure examples/input/ep_ts.csv examples/input/ep_neighbourhood.ini examples/input/ep_measure.ini results/measure.csv --varkey=storcap_btm_meas --vararrlist1="[1050,1200]" --baseline_variable=r_cp_swds --variable_to_save=q_meas_swds
+```
+
+Choose comparable baseline and measure outputs for your question. The
+measure output is scaled to its contributing area before saving. When using
+`correspvarkey` and `vararrlist2`, values are paired in order, not combined
+as a Cartesian product; provide equally sized lists.
