@@ -1,0 +1,166 @@
+---
+title: "Example: storage-discharge-frequency"
+execute:
+  freeze: false
+---
+
+This page runs UrbanWB while the documentation is built and plots the
+results, so the numbers always correspond to the current code. It uses the
+example inputs from the repository and is a short version of the workflow
+described in [results and scenarios](analysis.qmd#compare-discharge-capacities).
+
+## Method
+
+The storage-discharge-frequency (SDF) analysis asks how much temporary
+storage the open water needs for a given discharge capacity and return period.
+
+1. Run the model with a fixed open-water discharge capacity `q_ow_out_cap`
+   (mm/day over the total area). When runoff exceeds the discharge capacity,
+   the open-water level rises above its target level; this excess is the
+   storage depth.
+2. Group the storage depths into events, separated by a dry gap of six hours
+   without storage depth. The baseline run determines the event boundaries,
+   which are reused for every other capacity.
+3. Take the maximum storage depth of each event and rank the maxima from
+   largest to smallest.
+4. Repeat for several discharge capacities.
+
+The empirical return period of the event with rank $r$ (one for the largest
+event) in a record of $N$ years is
+
+$$
+T = \frac{N}{r}.
+$$
+
+A short record gives weak information about rare events, and extrapolating
+beyond the record adds further uncertainty.
+
+## Run the example
+
+The cell below runs the baseline and three further capacities. It passes an
+explicit list of capacities because `arithmetic_progression=True` is currently
+broken ([#29](https://github.com/Deltares-research/urbanwb/issues/29)). Running
+the model takes about a minute.
+
+```{python}
+#| label: run-sdf
+#| output: false
+import tempfile
+from pathlib import Path
+
+from urbanwb.main import batch_run_sdf, read_inputdata, read_parameters
+
+repo = next(
+    p for p in [Path.cwd(), *Path.cwd().parents] if (p / "examples" / "input").is_dir()
+)
+inputs = repo / "examples" / "input"
+forcing_file = inputs / "ep_ts.csv"
+neighbourhood_file = inputs / "ep_neighbourhood.ini"
+measure_file = inputs / "ep_measure.ini"
+
+out_dir = Path(tempfile.mkdtemp(prefix="urbanwb-sdf-"))
+sdf_file = out_dir / "sdf.csv"
+
+capacities = [3, 4, 5, 6]
+baseline = 3
+
+batch_run_sdf(
+    str(forcing_file),
+    str(neighbourhood_file),
+    str(measure_file),
+    str(sdf_file),
+    q_list=capacities,
+    baseline_q=baseline,
+)
+
+forcing = read_inputdata(str(forcing_file))
+parameters = read_parameters(str(neighbourhood_file), str(measure_file))
+n_years = round(parameters["delta_t"] * len(forcing["date"]) / 365)
+```
+
+## Ranked storage depths
+
+The output has one column per discharge capacity and one row per event, sorted
+from the largest storage depth. Depths are in metres above the target
+open-water level.
+
+```{python}
+#| label: tbl-ranking
+import pandas as pd
+
+sdf = pd.read_csv(sdf_file, index_col=0)
+sdf.index = sdf.index + 1
+sdf.index.name = "rank"
+sdf = sdf.drop(columns=[c for c in sdf.columns if c.startswith("baseline")])
+sdf.columns = [f"{float(c):g} mm/d" for c in sdf.columns]
+
+table = sdf.head(8).copy()
+table.insert(0, "return period (years)", (n_years / table.index).round(2))
+table.round(3)
+```
+
+The record length is about `{python} n_years` years, so the largest event in
+each column has a return period of roughly that length.
+
+## Return period against storage depth
+
+Plotting the return period on a logarithmic axis makes the relation close to
+linear. A straight line is fitted through the events with a return period of at
+least a quarter of a year, since the rarest events are few and uncertain.
+
+```{python}
+#| label: fig-return-period
+#| fig-cap: "Storage depth against return period for each discharge capacity. Dots are the ranked events; lines are fitted trend lines."
+#| fig-alt: "Storage depth in metres on the vertical axis against return period in years on a logarithmic horizontal axis, with one cloud of dots and one fitted straight line for each discharge capacity. Larger capacities give smaller storage depths."
+import matplotlib.pyplot as plt
+import numpy as np
+
+MIN_T = 0.25
+fits = {}
+fig, ax = plt.subplots(figsize=(7, 4.5))
+for column in sdf.columns:
+    depth = sdf[column].dropna().to_numpy()
+    period = n_years / np.arange(1, len(depth) + 1)
+    use = period >= MIN_T
+    slope, intercept = np.polyfit(np.log(period[use]), depth[use], 1)
+    fits[column] = (slope, intercept)
+    (dots,) = ax.plot(period[period >= 0.05], depth[period >= 0.05], ".", ms=4, alpha=0.6)
+    grid = np.geomspace(MIN_T, n_years, 50)
+    ax.plot(grid, slope * np.log(grid) + intercept, color=dots.get_color(), label=column)
+ax.set_xscale("log")
+ax.set_xlabel("Return period (years)")
+ax.set_ylabel("Storage depth above target level (m)")
+ax.legend(title="Discharge capacity")
+ax.grid(alpha=0.3)
+fig.tight_layout()
+plt.show()
+```
+
+## SDF curve
+
+Evaluating each fitted line at fixed return periods gives the storage depth as
+a function of the discharge capacity: the SDF curve. It shows whether more
+storage or more discharge capacity is the more effective way to meet a design
+return period.
+
+```{python}
+#| label: fig-sdf
+#| fig-cap: "Storage depth against open-water discharge capacity for several return periods."
+#| fig-alt: "Storage depth in metres on the vertical axis against discharge capacity in millimetres per day on the horizontal axis, with one declining line for each return period. Longer return periods need more storage."
+capacity = [float(c.split()[0]) for c in sdf.columns]
+fig, ax = plt.subplots(figsize=(7, 4.5))
+for return_period in [0.5, 1, 2, 5]:
+    depth = [fits[c][0] * np.log(return_period) + fits[c][1] for c in sdf.columns]
+    ax.plot(capacity, depth, "o-", label=f"{return_period:g} year{'s' if return_period != 1 else ''}")
+ax.set_xlabel("Discharge capacity (mm/d over the total area)")
+ax.set_ylabel("Storage depth above target level (m)")
+ax.set_xticks(capacity)
+ax.legend(title="Return period")
+ax.grid(alpha=0.3)
+fig.tight_layout()
+plt.show()
+```
+
+The fitted relation is most reliable for return periods well inside the record.
+These results come from one `{python} n_years`-year example record and four
+capacities; use a longer record, ideally 30 years or more, for design work.

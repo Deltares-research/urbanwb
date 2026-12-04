@@ -1,0 +1,222 @@
+---
+title: Model concepts
+---
+
+UrbanWB represents an area as interacting stores rather than as a spatial
+network. Exchanges are computed at each time step and depths associated with
+different stores must be interpreted using their respective areas. The model
+does not represent travel time through a spatial drainage network.
+
+## Surface and subsurface stores
+
+| Component | Role |
+|---|---|
+| Paved roof (PR) | Intercepts rainfall; excess becomes runoff. |
+| Closed paved (CP) | Stores rainfall on impermeable surfaces and generates runoff. |
+| Open paved (OP) | Intercepts rainfall and allows infiltration to groundwater. |
+| Unpaved (UP) | Receives rainfall and disconnected paved runoff; supplies infiltration and surface runoff. |
+| Unsaturated zone (UZ) | Represents root-zone storage, transpiration and exchange with groundwater. |
+| Groundwater (GW) | Receives recharge and exchanges water with open water and deep groundwater. |
+| Stormwater and mixed sewers (SWDS, MSS) | Store and discharge connected paved runoff; excess may overflow. |
+| Open water (OW) | Receives flows from the urban system and exchanges water with the outside. |
+| Measure | Adds configurable storage and routes water to other stores or outside. |
+
+Paved runoff is divided between the two sewer systems according to
+`swds_frac`; the disconnected portion instead flows to unpaved land.
+The model accounts for contributing areas when passing water between stores.
+Depths are always expressed per area of the store they refer to, so a flow
+from store A to store B is converted with the area ratio:
+
+$$
+q_{A \to B}\ [\text{in B}] = q_{A \to B}\ [\text{in A}] \cdot \frac{A_A}{A_B}
+$$
+
+For example, if A is 5 m² and B is 10 m², an outflow of 2 mm/h from A is
+an inflow of 1 mm/h to B. The water balance is conserved for each store and
+for the model as a whole.
+
+The figures on this page are original schematic drawings made for this
+documentation; they are not copies of the figures on the earlier wiki. They
+are simplified and not to scale. Arrows show possible exchanges; the amount
+of water depends on storage, capacity and configuration.
+
+![Overview of the stores and fluxes of an urban area in UrbanWB, shown on a cross-section.](../assets/figures/overview.svg){fig-alt="Cross-section with a building, road, pavement, garden and canal above the unsaturated zone, groundwater, deep groundwater and the sewer systems, with arrows for rain, evaporation, runoff, infiltration, seepage, drainage and discharge."}
+
+## Surface processes
+
+Rainfall enters interception storage on roofs and closed pavement. The
+calculation limits storage to the specified capacity and evaporation to
+available water. Remaining rainfall becomes runoff. Runoff from the
+contributing area of a measure is routed to that measure; the remainder is
+divided between disconnected runoff and the connected sewer systems.
+
+![Paved roof (PR): interception storage, evaporation and runoff to the sewers, unpaved land or a measure.](../assets/figures/paved-roof.svg){fig-alt="A flat-roof building with a thin interception layer on the roof. Downspouts lead to the stormwater and mixed sewers and to unpaved land, and one arrow leads to a measure."}
+
+![Closed paved (CP): an impermeable road with surface ponding and runoff through gullies.](../assets/figures/closed-paved.svg){fig-alt="A road with a car, a thin ponding layer on the surface, and runoff to the stormwater and mixed sewers, to unpaved land and to a measure."}
+
+Open pavement uses the same general routing, but also allows water to
+infiltrate directly to groundwater. The infiltration capacity is expressed
+in mm/day and converted to the configured time step.
+
+![Open paved (OP): permeable pavement. Water percolates directly to groundwater once the interception layer is full.](../assets/figures/open-paved.svg){fig-alt="Pavers over a permeable base with an arrow percolating down to groundwater, plus runoff arrows to the sewers, unpaved land and a measure."}
+
+Unpaved land receives rainfall and area-weighted runoff from disconnected
+paved surfaces. Its infiltration is constrained by both the configured
+capacity and the water available in the root zone. Evaporation and
+infiltration share the available surface water; excess can run to the
+measure or open water.
+
+![Unpaved (UP): a garden receiving disconnected runoff from paved surfaces.](../assets/figures/unpaved.svg){fig-alt="A garden with a tree beside a house, road and pavement. Curved arrows carry disconnected runoff onto the grass, an arrow carries infiltration down to the unsaturated zone, and further arrows lead to a measure and a canal."}
+
+## Unsaturated zone and groundwater
+
+The root-zone calculation uses soil and crop properties selected from the
+bundled tables. It accounts for infiltration, transpiration and exchange
+with groundwater. Groundwater receives recharge from the root zone, open
+pavement and any measure routed there. Its exchange with open water depends
+on the difference in levels and drainage resistance; seepage to deep
+groundwater can be a specified flux or a head-dependent exchange.
+
+![Unsaturated zone (UZ): the root zone, with the moisture levels h1 to h4.](../assets/figures/unsaturated-zone.svg){fig-alt="A soil block with plant roots and four dashed levels h1 to h4, with infiltration entering at the top, transpiration leaving upward, and percolation or capillary rise exchanging with groundwater below."}
+
+Transpiration is reduced when the root zone is too dry or too wet. The
+reduction coefficient is one between the transpiration reduction point and
+field capacity.
+
+![Illustrative transpiration reduction coefficient as a function of soil water pressure head.](../assets/figures/transpiration-reduction.svg){fig-alt="A trapezoid curve: zero below the wilting point, rising to one between h4 and h3, constant to field capacity h2, then falling to zero at saturation h1. A dashed line shows the shifted rising limb for high transpiration demand."}
+
+The thresholds depend on soil and crop properties; the drought-stress
+threshold also depends on potential transpiration. The figure is conceptual,
+not a calibrated curve.
+
+![Groundwater (GW): recharge from above, drainage to open water and seepage to deep groundwater.](../assets/figures/groundwater.svg){fig-alt="A shallow aquifer below the water table receiving percolation from open pavement, a measure and the unsaturated zone, draining to a canal through a drainage resistance and seeping to deep groundwater through a semi-pervious layer."}
+
+![Groundwater level calculation: the levels h, PP and H and the fluxes P, qs and qd.](../assets/figures/groundwater-levels.svg){fig-alt="A cross-section with a surface level at the top. Three depths are measured downward from it: the groundwater level h, the open water level PP in a ditch, and the head H of the deep groundwater below a semi-pervious layer. Percolation P arrives from above, seepage qs goes down through the semi-pervious layer, and drainage qd flows to the ditch."}
+
+### Groundwater level
+
+All levels are in metres below the surface level (m-SL), so a larger number is
+a deeper level. Let $h$ be the groundwater level, $PP$ the open-water level and
+$H$ the head of the deep groundwater. Percolation $P$ (m/d) is the combined
+recharge from the unsaturated zone, open pavement and any measure. Drainage to
+open water and seepage to deep groundwater are driven by level differences:
+
+$$
+q_d = \frac{PP - h}{w}, \qquad q_s = \frac{H - h}{c}
+$$
+
+where $w$ is the drainage resistance and $c$ the resistance of the layer above
+deep groundwater (`vc` in the configuration), both in days. A positive $q_d$
+drains to open water and a positive $q_s$ is downward; both can be negative.
+With storage coefficient $\mu$, continuity gives
+
+$$
+\mu \frac{dh}{dt} = q_s + q_d - P .
+$$
+
+Over one time step $P$ is constant, and $h$ is solved analytically from the
+level at the start of the step, $h_0$. The storage coefficient $\mu$ is
+interpolated from a soil table using the previous groundwater level. Seepage can be defined in two ways.
+
+**Level-dependent seepage** (`seepage_define = 1`). Substituting $q_s$ and $q_d$:
+
+$$
+h(t) = h_\infty + (h_0 - h_\infty)\,
+\exp\!\left(-\frac{t\,(w + c)}{\mu\, w\, c}\right),
+\qquad
+h_\infty = \frac{H\,w + PP\,c - P\,w\,c}{w + c}
+$$
+
+**Constant seepage** (`seepage_define = 0`), with a prescribed seepage flux
+$q_s$ (`down_seepage_flux`):
+
+$$
+h(t) = h_\infty + (h_0 - h_\infty)\,
+\exp\!\left(-\frac{t}{\mu\, w}\right),
+\qquad
+h_\infty = PP - w\,(P - q_s)
+$$
+
+In both cases all terms are in metres and days, so the per-step depth in mm is
+converted before use: $P$ in m/d is the depth in mm divided by 1000 and by
+the time step in days. The seepage and drainage depths over the step follow from
+the solution. With level-dependent seepage, seepage uses the mean of the old and new groundwater levels, and
+drainage then follows from the water balance, so mass is conserved. As a check, with $h = 1$ m, $PP = 1.5$ m,
+$H = 2$ m, $c = 1000$ d and $w = 50$ d, the drainage is $q_d = 0.01$ m/d
+(10 mm/d) and the seepage is $q_s = 0.001$ m/d (1 mm/d).
+
+Optional bottom levels constrain the two water stores in dry periods. When a
+bottom constraint becomes active, the model adjusts relevant outgoing fluxes
+so the balance remains consistent. A larger level in metres below surface
+means a deeper bottom.
+
+## Sewers and open water
+
+A mixed sewer carries wastewater and, when it rains, runoff. In heavy rain
+its capacity to the treatment plant is exceeded, and the excess is released
+to open water as overflow.
+
+![A mixed sewer in dry weather and in heavy rain.](../assets/figures/mixed-sewer.svg){fig-alt="Two cross-sections of a street, house and combined sewer. In dry weather all flow goes to the treatment plant. In heavy rain the pipe is full, flow to the plant is limited, and the excess spills over a weir to the river or onto the street."}
+
+![Open water (OW): the inflows and outflows of a canal.](../assets/figures/open-water.svg){fig-alt="A canal receiving rain, runoff from unpaved land, sewer outflow and overflow, measure runoff and groundwater drainage, and losing water by evaporation and discharge to outside water."}
+
+An outside-water inlet is available with fixed discharge, but not with the
+Q(h) discharge option.
+
+The stormwater system discharges to open water; the mixed system can
+discharge to a wastewater treatment plant and overflow to open water.
+Each has storage and discharge limits. When storage and discharge are
+insufficient, sewer overflow is calculated. With an open-water area,
+overflow is accounted for in that store during the same time step.
+
+The base reader derives sewer discharge capacities from the rainfall
+thresholds and storage parameters, in millimetres per time step:
+
+| Capacity | Derived from |
+|---|---|
+| SWDS to OW | `rainfall_swds_so - intstorcap_cp - storcap_swds` |
+| MSS to OW | `rainfall_swds_so - intstorcap_cp - storcap_mss` |
+| MSS to outside | `rainfall_mss_ow - intstorcap_cp` |
+
+These settings reflect the conceptualisation used by the model, not a
+substitute for a site-specific sewer design. Review the input time step and
+thresholds when adapting the example.
+
+Open water receives precipitation, unpaved runoff, sewer flows and overflow,
+groundwater exchange, and any routed measure flow. It also loses water through
+evaporation and may exchange water with the outside. The chosen discharge
+configuration determines whether a target level is maintained; see
+[open-water inputs](inputs.qmd#open-water-discharge).
+
+### Example: managed polder
+
+![A managed Dutch polder: water is pumped from low-lying polder canals into a higher primary canal and released to the sea.](../assets/figures/polder.svg){fig-alt="A cross-section from the sea on the left, past a dike and sluice, to a primary canal at a higher level and a polder with houses and a ditch at a lower level. A pumping station lifts water from the ditch into the primary canal."}
+
+In a managed polder, pumping can lift water from low-lying canals to a higher
+external water body. UrbanWB can approximate this using a fixed open-water
+discharge capacity and, if needed, an outside-water inlet. The model also
+supports other settings and does not simulate pump hydraulics or elevations
+along a spatial network.
+
+## Order of calculation
+
+The model calculates roof, closed-paved, open-paved and unpaved responses
+first. It then calculates the measure, unsaturated zone, groundwater, sewers
+and open water. Some groundwater and unsaturated-zone fluxes are adjusted
+afterward when available water limits an exchange. See
+[`UrbanwbModel`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/core/model.py)
+for the exact sequence.
+
+## Interpreting levels and fluxes
+
+`gwl` and `owl` use metres below surface level, so smaller values indicate
+higher water levels. Most flux and storage outputs are expressed as depths in
+millimetres for the relevant component area and time step. Configuration
+capacities may instead be rates in mm/day. Consult the parameter comments
+and component docstrings before converting depths to volumes.
+
+The open-water store can rise above the surface; the model does not route
+that excess spatially as overland flooding. Sewer overflow and excess
+open-water storage are indicators, not a map of flooding. Model results
+depend on forcing, initial conditions, parameter estimates and the selected
+time step.

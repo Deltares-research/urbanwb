@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 790" role="img" aria-labelledby="t d">
+<title id="t">UrbanWB model overview</title>
+<desc id="d">Landscape cross-section of an urban area in five rows: the top area with the atmosphere, the land use with a building (paved roof), a road (closed paved), a pavement (open paved), a garden (unpaved) and a canal (open water), the groundwater area with the unsaturated zone, shallow groundwater and a semi-pervious layer, the sewer system with a stormwater drainage system and a mixed sewer, and the overflow row. Deep groundwater lies at the bottom. Arrows show rain, evaporation, runoff, infiltration, seepage, drainage and sewer discharge, and exchange with outside water and a wastewater treatment plant.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker>
+<pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#6b7785" stroke-width="2"/></pattern>
+</defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#1f2933}
+.b{font-weight:700}.s{font-size:11.5px}.c{text-anchor:middle}.w{fill:#fff}.row{font-weight:700;font-size:13px}
+.f{fill:none;stroke:#1f2933;stroke-width:1.7;marker-end:url(#a)}
+.fd{fill:none;stroke:#1f2933;stroke-width:1.7;marker-start:url(#a);marker-end:url(#a)}
+.fb{fill:none;stroke:#1f5fa8;stroke-width:1.7}
+.fbm{fill:none;stroke:#1f5fa8;stroke-width:1.7;marker-end:url(#ab)}
+.fr{fill:none;stroke:#c0392b;stroke-width:1.7}
+.frm{fill:none;stroke:#c0392b;stroke-width:1.7;marker-end:url(#ar)}
+.fgm{fill:none;stroke:#2e7d32;stroke-width:1.7;marker-end:url(#ag)}
+.d{stroke-dasharray:6 4}
+.br{fill:none;stroke:#1f2933;stroke-width:1.5}
+</style>
+<rect width="900" height="790" fill="#fff"/>
+
+<!-- row labels and brackets -->
+<text class="row" x="12" y="55">Top Area</text><path class="br" d="M116 30V98"/>
+<text class="row" x="12" y="182">Land use</text><path class="br" d="M116 104V248"/>
+<text class="row" x="12" y="324">GW Area</text><path class="br" d="M116 254V346"/>
+<text class="row" x="12" y="410">Sewer system</text><path class="br" d="M116 352V462"/>
+<text class="row" x="12" y="500">Overflow</text><path class="br" d="M116 468V530"/>
+
+<!-- backgrounds -->
+<rect x="130" y="100" width="630" height="150" fill="#eef6fb"/>
+<rect x="130" y="250" width="630" height="40" fill="#d9b98a"/>
+<rect x="130" y="290" width="630" height="50" fill="#0e7c7b"/>
+<rect x="130" y="340" width="630" height="10" fill="url(#h)" stroke="#6b7785"/>
+<rect x="130" y="350" width="630" height="180" fill="#f3ead9"/>
+<rect x="130" y="540" width="630" height="40" fill="#0a4f55"/><text class="s w" x="140" y="564">Deep groundwater</text>
+
+<!-- top area -->
+<g class="s c b"><text x="175" y="31">A_pr</text><text x="270" y="31">A_cp</text><text x="370" y="31">A_op</text><text x="520" y="31">A_up</text><text x="680" y="31">A_ow</text></g>
+<rect x="130" y="38" width="630" height="24" fill="#cfe8f6" stroke="#1f2933"/><text class="c b" x="445" y="55" style="font-size:13px">Atmosphere</text>
+
+<!-- PR -->
+<rect x="130" y="170" width="90" height="80" fill="#aeb6bf" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="130" y="162" width="90" height="8" fill="#bdeefa" stroke="#1f2933" stroke-dasharray="4 3"/>
+<rect x="142" y="184" width="16" height="16" fill="#dbe9f5" stroke="#1f2933"/><rect x="192" y="184" width="16" height="16" fill="#dbe9f5" stroke="#1f2933"/>
+<rect x="160" y="216" width="24" height="34" fill="#6b7785" stroke="#1f2933"/>
+<text class="c b" x="175" y="206" style="font-size:15px">PR</text>
+<!-- CP -->
+<rect x="220" y="244" width="100" height="6" fill="#4b5563"/>
+<path d="M240 242v-9q0-4 4-4h8l6-8h20l6 8h8q4 0 4 4v9z" fill="#d97706" stroke="#1f2933"/><circle cx="254" cy="242" r="4" fill="#1f2933"/><circle cx="278" cy="242" r="4" fill="#1f2933"/>
+<text class="c b w" x="270" y="270" style="font-size:15px">CP</text>
+<!-- OP -->
+<rect x="320" y="244" width="100" height="6" fill="#c9ced4" stroke="#1f2933"/>
+<path d="M395 244v-28" stroke="#6b7785" stroke-width="2" fill="none"/><circle cx="395" cy="212" r="4" fill="#f6c453" stroke="#1f2933"/>
+<text class="c b w" x="372" y="270" style="font-size:15px">OP</text>
+<!-- UP -->
+<rect x="420" y="226" width="200" height="24" fill="#a9d33c"/>
+<rect x="591" y="206" width="5" height="20" fill="#6b4423"/><circle cx="593" cy="194" r="17" fill="#4f9d3a" stroke="#2e7d32"/>
+<text class="c b" x="500" y="244" style="font-size:15px">UP</text>
+<!-- UZ -->
+<rect x="420" y="250" width="200" height="40" fill="#b5790e"/>
+<text class="c b w" x="528" y="276" style="font-size:15px">UZ</text>
+<!-- OW -->
+<polygon points="620,250 740,250 728,288 632,288" fill="#8fd3ee" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M624 258H736" stroke="#1f5fa8" stroke-width="2"/>
+<text class="c b" x="672" y="278" style="font-size:15px">OW</text>
+
+<!-- outside water and WWTP -->
+<rect x="775" y="150" width="115" height="60" rx="8" fill="#dff1fb" stroke="#1f2933" stroke-width="1.5"/><text class="c b s" x="832" y="176">Outside water</text><text class="c s" x="832" y="193">(river, sea)</text>
+<rect x="775" y="410" width="115" height="60" rx="8" fill="#f1e4cd" stroke="#1f2933" stroke-width="1.5"/><text class="c b s" x="832" y="436">Wastewater</text><text class="c b s" x="832" y="452">treatment plant</text>
+
+<!-- sewers and overflow -->
+<circle cx="240" cy="430" r="28" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="2.5"/><text class="c b" x="240" y="434">SWDS</text>
+<circle cx="330" cy="430" r="28" fill="#f6d5d1" stroke="#c0392b" stroke-width="2.5"/><text class="c b" x="330" y="434">MSS</text>
+<rect x="480" y="476" width="60" height="40" rx="6" fill="#ffe3b8" stroke="#1f2933" stroke-width="1.5"/><text class="c b" x="510" y="501">SO</text>
+
+<!-- atmosphere exchange -->
+<path class="f" d="M150 98V164"/><text class="c s" x="150" y="92">P_atm</text>
+<path class="f" d="M200 164V98"/><text class="c s" x="200" y="92">E_atm</text>
+<path class="f" d="M495 100V222"/><path class="f" d="M520 222V100"/>
+<path class="f" d="M558 286V100"/><text class="s" x="566" y="130">T_atm</text>
+<path class="f" d="M655 100V246"/><path class="f" d="M695 246V100"/>
+
+<!-- disconnected runoff to UP -->
+<path class="fgm" d="M222 166C262 96 400 96 438 222"/><text class="c s" x="330" y="108" style="fill:#2e7d32">R_up</text>
+
+<!-- runoff to the sewers: stubs and buses -->
+<path class="fb" d="M142 250V368M245 250V368M335 250V368M142 368H335"/>
+<path class="fbm" d="M240 368V400"/><text class="s" x="172" y="364" style="fill:#1f5fa8">R_swds</text>
+<path class="fr" d="M162 250V384M295 250V384M352 250V384M162 384H352"/>
+<path class="frm" d="M330 384V400"/><text class="s" x="254" y="396" style="fill:#c0392b">R_mss</text>
+
+<!-- soil and groundwater exchange -->
+<path class="f" d="M462 236V282"/><text class="s w" x="469" y="270">I_uz</text>
+<path class="f" d="M405 250V306"/><text class="s w" x="411" y="304">P_op_gw</text>
+<path class="fd" d="M590 284V314"/><text class="s w" x="582" y="312" style="text-anchor:end">P_uz_gw</text>
+<path class="f" d="M690 308V290"/><text class="s w" x="697" y="320">D_gw_ow</text>
+<text class="s w" x="430" y="332">Shallow groundwater (GW)</text>
+<path class="f" d="M720 330V538"/><text class="s" x="727" y="524">S_gw_out</text>
+
+<!-- sewer outflows -->
+<path class="frm" d="M358 420H644V290"/><text class="s" x="400" y="414" style="fill:#c0392b">Q_mss_ow</text>
+<path class="frm" d="M358 440H773"/><text class="s" x="400" y="454" style="fill:#c0392b">Q_mss_out</text>
+<path class="fbm" d="M252 455V464H632V290"/><text class="s" x="400" y="477" style="fill:#1f5fa8">Q_swds_ow</text>
+<path class="fbm d" d="M228 456V500H478"/>
+<path class="frm d" d="M330 458V486H478"/>
+<path class="f d" d="M540 496H656V290"/>
+<path class="fd" d="M740 266H832V212"/><text class="s" x="746" y="282">Q_ow_out</text>
+
+<!-- legend -->
+<rect x="20" y="598" width="860" height="182" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
+<text class="b" x="34" y="620" style="font-size:15px">Legend</text>
+<g class="s">
+<rect x="34" y="632" width="16" height="10" fill="#aeb6bf" stroke="#1f2933"/><text x="58" y="641">PR  paved roof (buildings)</text>
+<rect x="34" y="650" width="16" height="10" fill="#4b5563"/><text x="58" y="659">CP  closed paved (roads)</text>
+<rect x="34" y="668" width="16" height="10" fill="#c9ced4" stroke="#1f2933"/><text x="58" y="677">OP  open paved (permeable pavement)</text>
+<rect x="34" y="686" width="16" height="10" fill="#a9d33c"/><text x="58" y="695">UP  unpaved (garden, grass)</text>
+<rect x="34" y="704" width="16" height="10" fill="#8fd3ee" stroke="#1f2933"/><text x="58" y="713">OW  open water (canal, pond)</text>
+<rect x="34" y="722" width="16" height="10" fill="#b5790e"/><text x="58" y="731">UZ  unsaturated zone (root zone)</text>
+<rect x="34" y="740" width="16" height="10" fill="#0e7c7b"/><text x="58" y="749">GW  shallow groundwater</text>
+<rect x="34" y="758" width="16" height="10" fill="#0a4f55"/><text x="58" y="767">Deep groundwater</text>
+
+<circle cx="302" cy="637" r="6" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="2"/><text x="316" y="641">SWDS  stormwater drainage system</text>
+<circle cx="302" cy="655" r="6" fill="#f6d5d1" stroke="#c0392b" stroke-width="2"/><text x="316" y="659">MSS  mixed sewer system</text>
+<rect x="294" y="668" width="16" height="10" rx="2" fill="#ffe3b8" stroke="#1f2933"/><text x="316" y="677">SO  sewer overflow</text>
+<rect x="294" y="686" width="16" height="10" fill="#dff1fb" stroke="#1f2933"/><text x="316" y="695">Outside water</text>
+<rect x="294" y="704" width="16" height="10" fill="#f1e4cd" stroke="#1f2933"/><text x="316" y="713">Wastewater treatment plant</text>
+<rect x="294" y="722" width="16" height="10" fill="#cfe8f6" stroke="#1f2933"/><text x="316" y="731">Atmosphere</text>
+<rect x="294" y="740" width="16" height="10" fill="#bdeefa" stroke="#1f2933" stroke-dasharray="4 3"/><text x="316" y="749">Interception storage</text>
+<rect x="294" y="758" width="16" height="10" fill="url(#h)" stroke="#6b7785"/><text x="316" y="767">Semi-pervious layer</text>
+
+<line x1="570" y1="637" x2="590" y2="637" stroke="#1f2933" stroke-width="3"/><text x="598" y="641">P_atm, E_atm, T_atm, I_uz, P_*_gw,</text>
+<text x="598" y="656">S_gw_out, D_gw_ow, Q_ow_out</text>
+<line x1="570" y1="672" x2="590" y2="672" stroke="#2e7d32" stroke-width="3"/><text x="598" y="676">R_up  disconnected runoff to UP</text>
+<line x1="570" y1="690" x2="590" y2="690" stroke="#1f5fa8" stroke-width="3"/><text x="598" y="694">R_swds, Q_swds_ow  stormwater</text>
+<line x1="570" y1="708" x2="590" y2="708" stroke="#c0392b" stroke-width="3"/><text x="598" y="712">R_mss, Q_mss_ow, Q_mss_out  mixed sewer</text>
+<line x1="570" y1="726" x2="590" y2="726" stroke="#1f2933" stroke-width="3" stroke-dasharray="6 4"/><text x="598" y="730">Overflow to open water (SOF)</text>
+<text x="570" y="750">Levels are metres below surface (m-SL).</text>
+<text x="570" y="766">P_atm and E_atm act on every surface.</text>
+</g>
+</svg>
