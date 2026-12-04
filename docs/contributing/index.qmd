@@ -75,8 +75,13 @@ uv run --extra dev python -m pytest --cov=urbanwb --cov-branch --cov-report=term
 
 The workflow uses read-only repository permissions and requires no custom
 secrets. The test jobs additionally have permission to request an OIDC identity
-token for Codecov. SonarQube integration and alignment of the legacy GitLab
-pipeline remain separate work.
+token for Codecov. Alignment of the legacy GitLab pipeline remains separate
+work.
+
+SonarQube Cloud analyses the repository for security issues and code quality
+through its automatic analysis, which needs no CI step or token. The analysis
+scope is configured in `.sonarcloud.properties`. A Deltares SonarQube Cloud
+administrator must import the repository and enable automatic analysis once.
 
 ## Dependency updates
 
