@@ -31,8 +31,8 @@ $$
 q_{A \to B}\ [\text{in B}] = q_{A \to B}\ [\text{in A}] \cdot \frac{A_A}{A_B}
 $$
 
-For example, if A is 5 m² and B is 10 m², an outflow of 2 mm/h from A is
-an inflow of 1 mm/h to B. The water balance is conserved for each store and
+For example, if A is $5\,\mathrm{m^2}$ and B is $10\,\mathrm{m^2}$, an outflow of $2\,\mathrm{mm\,h^{-1}}$ from A is
+an inflow of $1\,\mathrm{mm\,h^{-1}}$ to B. The water balance is conserved for each store and
 for the model as a whole.
 
 The figures on this page are original schematic drawings made for this
@@ -56,7 +56,7 @@ divided between disconnected runoff and the connected sewer systems.
 
 Open pavement uses the same general routing, but also allows water to
 infiltrate directly to groundwater. The infiltration capacity is expressed
-in mm/day and converted to the configured time step.
+in $\mathrm{mm\,d^{-1}}$ and converted to the configured time step.
 
 ![Open paved (OP): permeable pavement. Water percolates directly to groundwater once the interception layer is full.](../assets/figures/open-paved.svg){fig-alt="Pavers over a permeable base with an arrow percolating down to groundwater, plus runoff arrows to the sewers, unpaved land and a measure."}
 
@@ -95,9 +95,9 @@ not a calibrated curve.
 
 ### Groundwater level
 
-All levels are in metres below the surface level (m-SL), so a larger number is
+All levels are in metres below the surface level ($\mathrm{m\text{-}SL}$), so a larger number is
 a deeper level. Let $h$ be the groundwater level, $PP$ the open-water level and
-$H$ the head of the deep groundwater. Percolation $P$ (m/d) is the combined
+$H$ the head of the deep groundwater. Percolation $P$ ($\mathrm{m\,d^{-1}}$) is the combined
 recharge from the unsaturated zone, open pavement and any measure. Drainage to
 open water and seepage to deep groundwater are driven by level differences:
 
@@ -106,7 +106,7 @@ q_d = \frac{PP - h}{w}, \qquad q_s = \frac{H - h}{c}
 $$
 
 where $w$ is the drainage resistance and $c$ the resistance of the layer above
-deep groundwater (`vc` in the configuration), both in days. A positive $q_d$
+deep groundwater (`vc` in the configuration), both in $\mathrm{d}$. A positive $q_d$
 drains to open water and a positive $q_s$ is downward; both can be negative.
 With storage coefficient $\mu$, continuity gives
 
@@ -137,17 +137,17 @@ h(t) = h_\infty + (h_0 - h_\infty)\,
 h_\infty = PP - w\,(P - q_s)
 $$
 
-In both cases all terms are in metres and days, so the per-step depth in mm is
-converted before use: $P$ in m/d is the depth in mm divided by 1000 and by
-the time step in days. The seepage and drainage depths over the step follow from
+In both cases all terms are in $\mathrm{m}$ and $\mathrm{d}$, so the per-step depth in $\mathrm{mm}$ is
+converted before use: $P$ in $\mathrm{m\,d^{-1}}$ is the depth in $\mathrm{mm}$ divided by $1000$ and by
+the time step in $\mathrm{d}$. The seepage and drainage depths over the step follow from
 the solution. With level-dependent seepage, seepage uses the mean of the old and new groundwater levels, and
-drainage then follows from the water balance, so mass is conserved. As a check, with $h = 1$ m, $PP = 1.5$ m,
-$H = 2$ m, $c = 1000$ d and $w = 50$ d, the drainage is $q_d = 0.01$ m/d
-(10 mm/d) and the seepage is $q_s = 0.001$ m/d (1 mm/d).
+drainage then follows from the water balance, so mass is conserved. As a check, with $h = 1\,\mathrm{m}$, $PP = 1.5\,\mathrm{m}$,
+$H = 2\,\mathrm{m}$, $c = 1000\,\mathrm{d}$ and $w = 50\,\mathrm{d}$, the drainage is $q_d = 0.01\,\mathrm{m\,d^{-1}}$
+($10\,\mathrm{mm\,d^{-1}}$) and the seepage is $q_s = 0.001\,\mathrm{m\,d^{-1}}$ ($1\,\mathrm{mm\,d^{-1}}$).
 
 Optional bottom levels constrain the two water stores in dry periods. When a
 bottom constraint becomes active, the model adjusts relevant outgoing fluxes
-so the balance remains consistent. A larger level in metres below surface
+so the balance remains consistent. A larger level in $\mathrm{m\text{-}SL}$
 means a deeper bottom.
 
 ## Sewers and open water
@@ -170,7 +170,7 @@ insufficient, sewer overflow is calculated. With an open-water area,
 overflow is accounted for in that store during the same time step.
 
 The base reader derives sewer discharge capacities from the rainfall
-thresholds and storage parameters, in millimetres per time step:
+thresholds and storage parameters, in $\mathrm{mm}$ per time step:
 
 | Capacity | Derived from |
 |---|---|
@@ -209,10 +209,10 @@ for the exact sequence.
 
 ## Interpreting levels and fluxes
 
-`gwl` and `owl` use metres below surface level, so smaller values indicate
+`gwl` and `owl` use $\mathrm{m\text{-}SL}$, so smaller values indicate
 higher water levels. Most flux and storage outputs are expressed as depths in
-millimetres for the relevant component area and time step. Configuration
-capacities may instead be rates in mm/day. Consult the parameter comments
+$\mathrm{mm}$ for the relevant component area and time step. Configuration
+capacities may instead be rates in $\mathrm{mm\,d^{-1}}$. Consult the parameter comments
 and component docstrings before converting depths to volumes.
 
 The open-water store can rise above the surface; the model does not route

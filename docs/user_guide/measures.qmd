@@ -33,7 +33,7 @@ Set `num_stor_lvl` to 1, 2, or 3:
 
 `runoff_to_stor_layer` selects the interception layer (`1`) or bottom layer
 (`3`) for incoming runoff. Layer capacities and initial storage are specified
-in millimetres. Process switches control evaporation, transpiration,
+in $\mathrm{mm}$. Process switches control evaporation, transpiration,
 infiltration, and drainage. Bottom-layer discharge can be specified as a
 capacity or through a level and resistance. `greenroof_type_measure` selects
 the specialised green-roof calculation.

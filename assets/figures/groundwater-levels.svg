@@ -65,7 +65,7 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
 <text x="530" y="236"><tspan class="b">h</tspan> groundwater level [m-SL]</text>
 <text x="530" y="253"><tspan class="b">PP</tspan> open water level [m-SL]</text>
 <text x="530" y="270"><tspan class="b">H</tspan> deep groundwater head [m-SL]</text>
-<text x="530" y="287"><tspan class="b">P</tspan> percolation [m/d]</text>
+<text x="530" y="287"><tspan class="b">P</tspan> percolation [m d<tspan dy="-5" style="font-size:9px">&#8722;1</tspan><tspan dy="5">]</tspan></text>
 <text x="530" y="304"><tspan class="b">q</tspan><tspan dy="3" style="font-size:9px">s</tspan><tspan dy="-3"> = (H &#8722; h) / c</tspan> seepage</text>
 <text x="530" y="321"><tspan class="b">q</tspan><tspan dy="3" style="font-size:9px">d</tspan><tspan dy="-3"> = (PP &#8722; h) / w</tspan> drainage</text>
 <text x="530" y="346">Levels are measured downward from</text>

@@ -31,7 +31,7 @@ capacities, then exports ranked storage heights. From the repository root:
 python -m urbanwb.main batch_run_sdf examples/input/ep_ts.csv examples/input/ep_neighbourhood.ini examples/input/ep_measure.ini results/sdf.csv --q_list="[4,5]" --baseline_q=3
 ```
 
-Capacities are in mm/day over the total model area. Without `baseline_q`, the
+Capacities are in $\mathrm{mm\,d^{-1}}$ over the total model area. Without `baseline_q`, the
 code uses mean daily rainfall. `arithmetic_progression=True` interprets
 `q_list` as a start, stop and number of steps. The baseline run determines
 event boundaries, which are reused across capacity scenarios. Review those
@@ -39,7 +39,7 @@ boundaries and the source before applying the output to frequency analysis.
 This method is intended for fixed discharge capacities, not a Q(h) setup.
 
 The ranked event heights can be related to an empirical return period
-`T = record length in years / rank`, where rank starts at one for the largest
+`T = N / r`, where $N$ is the record length in $\mathrm{yr}$ and $r$ is the rank, which starts at one for the largest
 event. A short record gives weak information about rare events; extrapolation
 adds further uncertainty. The [SDF example](sdf-example.qmd) runs this
 workflow on the example inputs and plots the results.
