@@ -2,9 +2,11 @@ import numpy as np
 import pandas as pd
 import toml
 
-from urbanwb.config.base_reader import read_parameter_base
-from urbanwb.config.csv_reader import read_parameter_measure_csv
-from urbanwb.config.measure_reader import read_parameter_measure
+from urbanwb.read_parameter_base import read_parameter_base
+from urbanwb.read_parameter_measure import (
+    read_parameter_measure,
+    read_parameter_measure_csv,
+)
 
 
 def read_inputdata(dyn_inp):
@@ -29,7 +31,6 @@ def read_inputdata(dyn_inp):
             f"There are {num_nan} missing values in time series. Please recheck input time series file."
         )
     return rv
-
 
 
 def read_parameters(stat1_inp, stat2_inp):
@@ -69,7 +70,6 @@ def read_parameters(stat1_inp, stat2_inp):
     }
     rv = {**parameter_base, **parameter_measure, **d}
     return rv
-
 
 
 def read_parameters_csv(
@@ -133,7 +133,6 @@ def read_parameters_csv(
     }
     rv = {**parameter_base, **parameter_measure, **d}
     return rv
-
 
 
 def read_parameters_exception(
@@ -219,7 +218,6 @@ def read_parameters_exception(
     }
     rv = {**parameter_base, **parameter_measure, **d}
     return rv
-
 
 
 def check_parameters(dict_param):

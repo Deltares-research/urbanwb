@@ -11,10 +11,4 @@ original Excel version into this Python module.
 
 To install the package, please do "pip install -e ." with cmd in the package root directory.
 
-The implementation is organized into `core` (model execution and input/output),
-`config` (parameter readers and validation), `simulation` (batch and scenario
-runs), `analysis` (water-balance and event analysis), and `utils` (shared
-calculators, selectors, logging, and SDF tools). The original top-level module
-imports remain available for compatibility.
-
 The model is available under the MIT license.
