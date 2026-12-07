@@ -2,9 +2,11 @@ import numpy as np
 import pandas as pd
 import toml
 
-from urbanwb.config.base_reader import read_parameter_base
-from urbanwb.config.csv_reader import read_parameter_measure_csv
-from urbanwb.config.measure_reader import read_parameter_measure
+from urbanwb.read_parameter_base import read_parameter_base
+from urbanwb.read_parameter_measure import (
+    read_parameter_measure,
+    read_parameter_measure_csv,
+)
 
 
 def read_inputdata(dyn_inp):

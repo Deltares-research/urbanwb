@@ -4,10 +4,10 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
-from urbanwb.analysis.balance_checker import water_balance_checker
-from urbanwb.core.model import UrbanwbModel
-from urbanwb.utils.calculators import gwlcalc
-from urbanwb.utils.selectors import soil_selector
+from urbanwb.gwlcalculator import gwlcalc
+from urbanwb.model import UrbanwbModel
+from urbanwb.selector import soil_selector
+from urbanwb.waterbalance_checker import water_balance_checker
 
 
 def timer(func):
