@@ -77,14 +77,7 @@ ignore = [
 ]
 
 [tool.setuptools]
-packages = [
-    "urbanwb",
-    "urbanwb.analysis",
-    "urbanwb.config",
-    "urbanwb.core",
-    "urbanwb.simulation",
-    "urbanwb.utils",
-]
+packages = ["urbanwb"]
 include-package-data = true
 
 [tool.setuptools.package-data]

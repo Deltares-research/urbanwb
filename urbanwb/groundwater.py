@@ -1,7 +1,7 @@
 import numpy as np
 
-from urbanwb.utils.calculators import gwlcalc
-from urbanwb.utils.selectors import soil_selector
+from urbanwb.gwlcalculator import gwlcalc
+from urbanwb.selector import soil_selector
 
 
 class Groundwater:
