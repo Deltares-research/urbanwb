@@ -43,7 +43,7 @@ This command can modify existing files and report pre-existing lint problems.
 ## Continuous integration
 
 [GitHub Actions](.github/workflows/ci.yml) runs on pull requests, pushes to
-`main`, merge queues, and manual dispatch. CI tests Python 3.11 through 3.15 on
+`main`, merge queues, and manual dispatch. CI tests Python 3.11 and 3.15 on
 Linux and Python 3.15 on Windows and macOS, runs all prek hooks, and builds the
 source distribution and wheel. An isolated wheel installation checks that the
 public API and parameter tables are included, without importing the source
