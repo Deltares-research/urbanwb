@@ -43,8 +43,8 @@ show further command-line operations.
 ## Run from Python
 
 ```python
-from urbanwb.core.io import read_inputdata, read_parameters
-from urbanwb.core.runner import running
+from urbanwb.io import read_inputdata, read_parameters
+from urbanwb.runner import running
 
 forcing = read_inputdata("examples/input/ep_ts.csv")
 parameters = read_parameters(

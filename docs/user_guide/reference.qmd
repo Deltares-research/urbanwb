@@ -6,16 +6,16 @@ title: Reference
 
 | Purpose | Implementation |
 |---|---|
-| Command line and compatibility exports | [`urbanwb.main`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/main.py) |
-| Forcing and parameter loading | [`urbanwb.core.io`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/core/io.py) |
-| Model assembly and time step | [`urbanwb.core.model`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/core/model.py) |
-| Running and balance checks | [`urbanwb.core.runner`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/core/runner.py) |
-| CSV output and batches | [`urbanwb.core.output`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/core/output.py) |
-| Configuration readers and validation | [`urbanwb.config`](https://github.com/Deltares-research/urbanwb/tree/main/urbanwb/config) |
-| Water balance and event analysis | [`urbanwb.analysis`](https://github.com/Deltares-research/urbanwb/tree/main/urbanwb/analysis) |
-| Shared helpers | [`urbanwb.utils`](https://github.com/Deltares-research/urbanwb/tree/main/urbanwb/utils) |
+| Command line, CSV output and batches | [`urbanwb.main`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/main.py) |
+| Scenario runs | [`urbanwb.run`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/run.py) |
+| Forcing and parameter loading | [`urbanwb.io`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/io.py) |
+| Model assembly and time step | [`urbanwb.model`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/model.py) |
+| Running and balance checks | [`urbanwb.runner`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/runner.py), [`urbanwb.waterbalance_checker`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/waterbalance_checker.py) |
+| Configuration readers and validation | [`urbanwb.read_parameter_base`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/read_parameter_base.py), [`urbanwb.read_parameter_measure`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/read_parameter_measure.py) |
+| Event analysis | [`urbanwb.getconstants`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/getconstants.py), [`urbanwb.sdf_curve`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/sdf_curve.py) |
+| Shared helpers | [`urbanwb.selector`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/selector.py), [`urbanwb.gwlcalculator`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/gwlcalculator.py), [`urbanwb.setlogger`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/setlogger.py) |
 
-The legacy top-level imports remain available. Component classes and their
+Component classes and their
 method arguments are described in the Python source and docstrings. The
 annotated [example configuration files](https://github.com/Deltares-research/urbanwb/tree/main/examples/input)
 are the starting point for individual parameters and units.

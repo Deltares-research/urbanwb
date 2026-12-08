@@ -48,7 +48,8 @@ the model takes about a minute.
 import tempfile
 from pathlib import Path
 
-from urbanwb.main import batch_run_sdf, read_inputdata, read_parameters
+from urbanwb.io import read_inputdata, read_parameters
+from urbanwb.main import batch_run_sdf
 
 repo = next(
     p for p in [Path.cwd(), *Path.cwd().parents] if (p / "examples" / "input").is_dir()

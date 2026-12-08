@@ -204,7 +204,7 @@ The model calculates roof, closed-paved, open-paved and unpaved responses
 first. It then calculates the measure, unsaturated zone, groundwater, sewers
 and open water. Some groundwater and unsaturated-zone fluxes are adjusted
 afterward when available water limits an exchange. See
-[`UrbanwbModel`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/core/model.py)
+[`UrbanwbModel`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/model.py)
 for the exact sequence.
 
 ## Interpreting levels and fluxes

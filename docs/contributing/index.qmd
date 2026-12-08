@@ -4,11 +4,13 @@ title: Contributing
 
 ## Code layout
 
-The implementation is organized into `core` (model execution and
-input/output), `config` (parameter readers and validation), `simulation`
-(batch and scenario runs), `analysis` (water-balance and event analysis), and
-`utils` (shared calculators, selectors, logging, and SDF tools). The original
-top-level module imports remain available for compatibility.
+`urbanwb` is a flat package without subpackages. `model.py`, `runner.py` and
+`io.py` hold the model assembly, the simulation loop, and forcing and parameter
+loading; `main.py` and `run.py` provide the command-line runs. Each
+water-balance component has its own module, such as `pavedroof.py` and
+`groundwater.py`. The parameter readers are in `read_parameter_base.py` and
+`read_parameter_measure.py`, and the water-balance checks and event analysis
+are in `waterbalance_checker.py`, `getconstants.py` and `sdf_curve.py`.
 
 ## Documentation
 

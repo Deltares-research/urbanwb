@@ -12,8 +12,8 @@ source:
 reference:
   - title: Model execution
     contents:
-      - main.UrbanwbModel
-      - main.running
+      - model.UrbanwbModel
+      - runner.running
       - main.save_to_csv
       - main.batch_run_sdf
       - main.batch_run_measure
