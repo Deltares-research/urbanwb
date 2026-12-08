@@ -2,15 +2,15 @@ from collections import OrderedDict
 
 from urbanwb.closedpaved import ClosedPaved
 from urbanwb.groundwater import Groundwater
+from urbanwb.gwlcalculator import gwlcalc
 from urbanwb.measure import Measure
 from urbanwb.openpaved import OpenPaved
 from urbanwb.openwater import OpenWater
 from urbanwb.pavedroof import PavedRoof
+from urbanwb.selector import soil_selector
 from urbanwb.sewersystem import SewerSystem
 from urbanwb.unpaved import Unpaved
 from urbanwb.unsaturatedzone import UnsaturatedZone
-from urbanwb.utils.calculators import gwlcalc
-from urbanwb.utils.selectors import soil_selector
 
 
 class UrbanwbModel:

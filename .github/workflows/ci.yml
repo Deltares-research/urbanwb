@@ -99,7 +99,7 @@ jobs:
           uv run --no-project --isolated
           --with "${{ github.workspace }}"/dist/*.whl
           python -c "from importlib.resources import files;
-          from urbanwb.main import UrbanwbModel;
+          from urbanwb.model import UrbanwbModel;
           assert files('urbanwb').joinpath('data/soilparameter.csv').is_file();
           assert files('urbanwb').joinpath('data/etparameter.csv').is_file();
           print('Wheel imports and parameter tables are available')"

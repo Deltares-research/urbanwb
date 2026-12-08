@@ -4,12 +4,14 @@ UrbanWB is a Python lumped conceptual hydrological model. See [README.md](README
 
 ## Repository layout
 
-- `urbanwb/core/`: model execution and input/output.
-- `urbanwb/config/`: parameter readers and validation.
-- `urbanwb/simulation/`: batch and scenario runs.
-- `urbanwb/analysis/`: water-balance and event analysis.
-- `urbanwb/utils/`: shared calculators, selectors, logging, and SDF tools.
-- Top-level modules in `urbanwb/`: compatibility imports for the original API.
+`urbanwb/` is a flat package without subpackages:
+
+- `model.py`, `runner.py`, `io.py`: model assembly, the simulation loop, and forcing and parameter loading.
+- `main.py`, `run.py`: command-line entry points for single, batch, and scenario runs.
+- `pavedroof.py`, `closedpaved.py`, `openpaved.py`, `unpaved.py`, `unsaturatedzone.py`, `groundwater.py`, `sewersystem.py`, `openwater.py`, `measure.py`: one module per water-balance component.
+- `read_parameter_base.py`, `read_parameter_measure.py`: parameter readers and validation.
+- `waterbalance_checker.py`, `getconstants.py`, `sdf_curve.py`: water-balance checks and event analysis.
+- `selector.py`, `gwlcalculator.py`, `setlogger.py`: shared lookups, calculators, and logging.
 - `tests/`: pytest tests; test inputs are under `input/`.
 - `examples/input/`: example model inputs; `examples/test/`: example run scripts.
 
@@ -29,7 +31,7 @@ In VS Code, select the environment created by uv (`.venv\Scripts\python.exe` on 
 ## Conventions
 
 - Add or update focused tests in `tests/test_*.py` when changing behavior.
-- Keep new implementation in the relevant subpackage and preserve the top-level compatibility imports.
+- Add new code to the relevant top-level module in `urbanwb/`; the package is intentionally flat.
 - Follow the Ruff lint rules configured in `pyproject.toml`.
 - Keep this guide concise; use the README and project configuration as the sources of truth rather than duplicating their details.
 
