@@ -4,16 +4,18 @@ UrbanWB is a Python lumped conceptual hydrological model. See [README.md](README
 
 ## Repository layout
 
-`urbanwb/` is a flat package without subpackages:
-
-- `model.py`, `runner.py`, `io.py`: model assembly, the simulation loop, and forcing and parameter loading.
-- `main.py`, `run.py`: command-line entry points for single, batch, and scenario runs.
-- `pavedroof.py`, `closedpaved.py`, `openpaved.py`, `unpaved.py`, `unsaturatedzone.py`, `groundwater.py`, `sewersystem.py`, `openwater.py`, `measure.py`: one module per water-balance component.
-- `read_parameter_base.py`, `read_parameter_measure.py`: parameter readers and validation.
-- `waterbalance_checker.py`, `getconstants.py`, `sdf_curve.py`: water-balance checks and event analysis.
-- `selector.py`, `gwlcalculator.py`, `setlogger.py`: shared lookups, calculators, and logging.
+- `urbanwb/`: the package. It is intentionally flat, without subpackages:
+  - `model.py`, `runner.py`, `io.py`: model assembly, the simulation loop, and forcing and parameter loading.
+  - `main.py`, `run.py`: single, batch, and scenario runs.
+  - `pavedroof.py`, `closedpaved.py`, `openpaved.py`, `unpaved.py`, `unsaturatedzone.py`, `groundwater.py`, `sewersystem.py`, `openwater.py`, `measure.py`: one module per water-balance component.
+  - `read_parameter_base.py`, `read_parameter_measure.py`: parameter readers and validation.
+  - `waterbalance_checker.py`, `getconstants.py`, `sdf_curve.py`: water-balance checks and event analysis.
+  - `selector.py`, `gwlcalculator.py`, `setlogger.py`: shared lookups, calculators, and logging.
+  - `data/`: packaged soil and evapotranspiration parameter tables, read by `selector.py`.
 - `tests/`: pytest tests; test inputs are under `input/`.
 - `examples/input/`: example model inputs; `examples/test/`: example run scripts.
+
+`main.py`, `run.py`, `getconstants.py`, `sdf_curve.py`, and `read_parameter_base.py` are also [Fire](https://github.com/google/python-fire) command-line interfaces, run as `python -m urbanwb.<module>`; their function signatures are part of that interface.
 
 ## Environment and checks
 
