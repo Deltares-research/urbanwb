@@ -8,6 +8,23 @@ open water, and optional adaptation measures. It is intended for exploring
 system behaviour and comparing scenarios, not for resolving spatial flood
 depths or replacing a detailed hydraulic model.
 
+## Purpose
+
+UrbanWB was developed to determine the return periods of runoff events in
+relatively small urban areas, in which the hydrological conditions are similar
+throughout. This requires long series of rainfall and evaporation, preferably
+30 years or more.
+
+The results are less accurate and less detailed than those of a hydraulic
+model. In return, a model is quick to build and to run, and it simulates every
+storm in the record with the conditions that actually preceded it. A design
+based on a hydraulic model commonly uses a single design storm, although the
+runoff from that storm also depends on the initial state of the water system.
+
+The model started as a spreadsheet with a daily time step. The Python version
+removes the limit this placed on the length of the series, so that long
+records can be run with hourly or shorter time steps.
+
 ## Start here
 
 - [Getting started](getting-started.qmd): install UrbanWB and run the example.
@@ -18,7 +35,5 @@ depths or replacing a detailed hydraulic model.
 - [SDF example](sdf-example.qmd): run a storage-discharge-frequency analysis.
 - [Reference](reference.qmd): locate the Python API and further resources.
 
-The original [Deltares public wiki](https://publicwiki.deltares.nl/spaces/AST/pages/137957361/Urban+Water+balance+model)
-provides additional background and figures. This guide is an independent
-description of the implementation in the repository; the wiki and code may
-describe different revisions.
+This guide replaces the model documentation that was kept on the Deltares
+public wiki. It describes the implementation in this repository.

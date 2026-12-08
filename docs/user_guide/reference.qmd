@@ -20,9 +20,27 @@ Component classes and their method arguments are described in the
 annotated [example configuration files](https://github.com/Deltares-research/urbanwb/tree/main/examples/input)
 are the starting point for individual parameters and units.
 
-## Further reading
+## References
 
-The [original public wiki](https://publicwiki.deltares.nl/spaces/AST/pages/137957361/Urban+Water+balance+model)
-contains historical explanations, diagrams, and references on evaporation,
-soil water and urban adaptation. Verify applicability and reuse rights for
-any material used outside this guide.
+- Allen, R.G., Pereira, L.S., Raes, D. and Smith, M. (1998). *Crop
+  evapotranspiration: guidelines for computing crop water requirements*. FAO
+  Irrigation and Drainage Paper 56. FAO, Rome.
+- De Jong van Lier, Q., et al. (2008). Macroscopic root water uptake
+  distribution using a matric flux potential approach. *Vadose Zone Journal*,
+  7(3), 1065-1078.
+- Droogers, P. (2009). *Verbetering bepaling actuele verdamping voor het
+  strategisch waterbeheer: definitiestudie*. STOWA report 2009-11.
+- Feddes, R.A., Kowalik, P.J. and Zaradny, H. (1978). *Simulation of field
+  water use and crop yield*. Simulation Monographs. Pudoc, Wageningen.
+- Linacre, E.T. (1994). Estimating U.S. Class A pan evaporation from few
+  climate data. *Water International*, 19(1), 5-14.
+- Makkink, G.F. (1957). Testing the Penman formula by means of lysimeters.
+  *Journal of the Institution of Water Engineers*, 11, 277-288.
+- Monteith, J.L. (1965). Evaporation and environment. *Symposia of the
+  Society for Experimental Biology*, 19, 205-234.
+- Penman, H.L. (1948). Natural evaporation from open water, bare soil and
+  grass. *Proceedings of the Royal Society of London A*, 193(1032), 120-145.
+
+The transpiration reduction follows the water stress concept of Feddes et al.
+(1978), in the form shown by De Jong van Lier et al. (2008). Allen et al.
+(1998) describe reference and crop evapotranspiration.

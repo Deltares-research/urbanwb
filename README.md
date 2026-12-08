@@ -6,9 +6,7 @@ simulates dominant hydrological processes of an urban water system.
 The [documentation](https://deltares-research.github.io/urbanwb/) covers
 installation, inputs, model concepts, measures, and analysis. Its
 [source](https://github.com/Deltares-research/urbanwb/tree/main/docs) is in this
-repository. The original
-[Deltares public wiki](https://publicwiki.deltares.nl/spaces/AST/pages/137957361/Urban+Water+balance+model)
-provides additional background.
+repository.
 
 This model was proposed by Toine Vergroesen (Deltares) in 2012. Wenxing Zhang converted the
 original Excel version into this Python module.

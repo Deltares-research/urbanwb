@@ -25,7 +25,10 @@ been calculated.
 ## Compare discharge capacities
 
 `batch_run_sdf` runs a baseline and a range of fixed open-water discharge
-capacities, then exports ranked storage heights. From the repository root:
+capacities, then exports ranked storage heights. The result shows which
+combinations of storage and discharge capacity cope with runoff of a given
+return period, and so whether it is more effective to add storage or to
+increase the discharge capacity. From the repository root:
 
 ```sh
 python -m urbanwb.main batch_run_sdf examples/input/ep_ts.csv examples/input/ep_neighbourhood.ini examples/input/ep_measure.ini results/sdf.csv --q_list="[4,5]" --baseline_q=3
@@ -64,3 +67,17 @@ Choose comparable baseline and measure outputs for your question. The
 measure output is scaled to its contributing area before saving. When using
 `correspvarkey` and `vararrlist2`, values are paired in order, not combined
 as a Cartesian product; provide equally sized lists.
+
+`getconstants` post-processes the file written by `batch_run_measure`:
+
+```sh
+python -m urbanwb.getconstants results/measure.csv --num_year=30
+```
+
+It divides the series into rainfall events, separated by six time steps
+without rain, and ranks the runoff totals of the events for the baseline and
+for each measure setting. For runoff depths from $1$ to $50\,\mathrm{mm}$ it
+then calculates by which factor the return period of that runoff grows with
+the measure: the runoff frequency reduction factor. The factors and their mean
+per setting are written to `results/measure_constants.txt`. `num_year` is the
+length of the record in years.

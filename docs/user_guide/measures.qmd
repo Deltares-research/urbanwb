@@ -5,8 +5,12 @@ title: Adaptation measures
 The measure component is a configurable representation of storage and
 drainage, rather than a catalogue of preset designs. Use engineering judgement
 to translate a proposed intervention into layers, capacities, contributing
-areas and outlets. The figures are original schematic drawings made for this
-documentation, not copies of the earlier wiki figures.
+areas and outlets.
+
+The model shows pluvial flooding through two indicators: sewer overflow onto
+the street and the rise of open water above its target level. A measure
+reduces them by adding storage, evaporation, infiltration or delayed drainage.
+Not every intervention can be represented this way.
 
 ## Areas
 
@@ -17,6 +21,17 @@ All nine of them (PR, CP, OP, UP, UZ, GW, SWDS, MSS and OW) must add up to
 `*_meas_inflow_area` describes the areas contributing runoff to the measure.
 These concepts need not be equal. Ensure that the areas and routing are
 physically consistent with the neighbourhood configuration.
+
+The model subtracts the footprint from the surface the measure lies on. If a
+measure of $2\,\mathrm{m^2}$ is placed on $10\,\mathrm{m^2}$ of open pavement,
+the open-paved store covers the remaining $8\,\mathrm{m^2}$. The inflow area includes the
+footprint itself, so it is at least as large as the measure area. Runoff from
+the inflow area outside the footprint flows to the measure.
+
+The component was developed for a measure that lies on one surface and
+receives runoff from that surface. Inflow from several surfaces at once, and
+layers with different areas (`top_meas_area`, `btm_meas_area`), are possible
+but have not been fully tested.
 
 For example, a measure occupying part of a paved area may receive runoff
 from a larger contributing paved area. Review the resulting balance and
@@ -46,6 +61,36 @@ bottom-layer discharge is specified as a capacity (`0`) or through a level and
 resistance (`1`). `greenroof_type_measure` selects the specialised green-roof
 calculation.
 
+Controlled runoff is water that is stored first and released later. As a
+capacity it is a constant rate, `runoffcap_btm_meas` in
+$\mathrm{mm\,d^{-1}}$. As a level and resistance, water above
+`dischlvl_btm_meas` drains faster the higher it stands: the rate is the depth
+above that level divided by the resistance `c_btm_meas` in $\mathrm{d}$. A
+resistance of zero gives no discharge. Real-time control is not available;
+approximate a release at a later time by a small constant capacity.
+
+For percolation, `limited_by_gwl = 0` is recommended. The saturated
+conductivity of the soil is then the only limit. Transpiration from the
+storage layers is limited by `evaporation_factor_meas` times the potential
+open-water evaporation.
+
+Each time step the measure is calculated from the top down:
+
+1. Rain is added to the interception storage, together with the inflow runoff
+   if that is sent to the interception layer. Evaporation is subtracted.
+2. With two or three layers, water moves down from the interception layer,
+   limited by `infilcap_int_meas` and by the free space in the layer below.
+   What remains above `storcap_int_meas` leaves as surface runoff.
+3. In a three-layer measure, the top storage layer loses water by
+   transpiration and passes water on to the bottom layer, limited by
+   `infilcap_top_meas`.
+4. The bottom layer receives that water, and the inflow runoff if that is sent
+   there. It then loses water by transpiration, percolation to groundwater
+   and controlled runoff, in that order.
+5. Water above `storcap_btm_meas` leaves as overflow.
+6. Surface runoff, controlled runoff and overflow go to the destinations
+   selected by their switches.
+
 ![The one-, two- and three-layer structures of a measure.](../assets/figures/measure-layers.svg){fig-alt="Three stacks of boxes: one interception layer; an interception layer above a bottom storage layer; and an interception layer above a top storage layer above a bottom storage layer. Arrows show precipitation in, evaporation out, surface runoff from the interception layer, and overflow, controlled runoff and percolation from the bottom layer."}
 
 The `surf_runoff_meas_*`, `ctrl_runoff_meas_*`, and `overflow_meas_*`
@@ -60,12 +105,16 @@ sets its associated areas to zero.
 
 ## Conceptual examples
 
-A surface storage intervention can be represented with one layer and an
-appropriate interception capacity and outlet. A pond-like installation can
-use a bottom store and controlled discharge. A vegetated installation can
-use three layers to distinguish surface interception, a growing medium and
-underlying storage. These are conceptual starting points, not calibrated
-designs; check the process switches, routing and mass balance for each case.
+| Measure | Layers | Representation |
+|---|---|---|
+| Blue roof | 1 | An interception layer with a storage capacity that only evaporation empties. Excess leaves as surface runoff, normally to the stormwater sewer. Raising `intstorcap_pr` instead would apply to all roofs. |
+| Wet pond | 2 | A pseudo interception layer without storage and with a very large infiltration capacity, so that all water enters the bottom layer. The bottom is sealed, so there is no percolation. Water above a drainage level leaves as controlled runoff through a level and resistance. |
+| Rain barrel, infiltration box | 2 | As the wet pond, with the outlet that fits the installation: controlled runoff, percolation, or both. |
+| Bioswale | 3 | The vegetated surface is the interception layer, with a small storage. The growing medium is the top storage layer, where transpiration takes place. The gravel drainage layer is the bottom storage layer, which percolates to groundwater or sends controlled runoff there. Surface runoff and overflow go to the stormwater sewer. |
+| Green roof | 3 | As the bioswale, with `greenroof_type_measure = true` and the controlled runoff sent to the stormwater sewer. |
+
+These are conceptual starting points, not calibrated designs; check the
+process switches, routing and mass balance for each case.
 
 In a two-layer measure that receives runoff in its interception layer, water
 moves down only while the bottom layer has free space. A full pond therefore
@@ -76,4 +125,14 @@ groundwater.
 
 ![A wet pond as a two-layer measure: a physical cross-section and its conceptualisation.](../assets/figures/wet-pond.svg){fig-alt="Left, a cross-section of a pond with a sealed bottom, an overflow and a controlled outlet at the drainage level. Right, the same pond as a pseudo interception layer above a bottom storage layer with a drainage level and controlled runoff; when the pond is full, surface runoff leaves from the interception layer."}
 
-![A bioswale as a three-layer measure: a physical cross-section and its conceptualisation. A green roof uses the same structure.](../assets/figures/bioswale.svg){fig-alt="Left, a cross-section of a vegetated swale beside a street, with a growing medium above a gravel drainage layer and a perforated drain. Right, the three layers with surface overflow, bottom overflow and controlled runoff or percolation."}
+![A bioswale as a three-layer measure: a physical cross-section and its conceptualisation. A green roof uses the same structure.](../assets/figures/bioswale.svg){fig-alt="Left, a cross-section of a vegetated swale beside a street, with a growing medium above a gravel drainage layer and a perforated drain. Right, the three layers with surface runoff, bottom overflow and controlled runoff or percolation."}
+
+With `greenroof_type_measure = true`, each layer first fills to its storage
+capacity and only the excess moves down, whatever the free space in the layer
+below. A full growing medium therefore never pushes water back to the surface.
+In a bioswale it does, and that water leaves as surface runoff. A green roof
+still produces surface runoff when rain exceeds `infilcap_int_meas`, and it
+holds water on the surface up to `storcap_int_meas`. Choose
+`infilcap_top_meas` generously for a green roof: water above the capacity of
+the top layer that cannot drain within the time step is lost from the water
+balance.

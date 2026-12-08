@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="t d">
 <title id="t">Bioswale and green roof as a three-layer measure</title>
-<desc id="d">Left: cross-section of a bioswale beside a street, with vegetated soil, a growing medium, a gravel drainage layer and a perforated drain. Right: its conceptualisation as three layers. Surface overflow and bottom overflow are uncontrolled runoff to the stormwater system; controlled runoff or percolation leaves the bottom layer. A green roof has the same structure but drains to the sewer.</desc>
+<desc id="d">Left: cross-section of a bioswale beside a street, with vegetated soil, a growing medium, a gravel drainage layer and a perforated drain. Right: its conceptualisation as three layers. Surface runoff and bottom overflow are uncontrolled runoff, here sent to the stormwater system; controlled runoff or percolation leaves the bottom layer. A green roof has the same structure but sends its controlled runoff to the sewer; with the green-roof option each layer first fills to its capacity, and a full growing medium does not push water back to the surface.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
 <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker>
@@ -39,7 +39,7 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
 <rect x="400" y="124" width="210" height="64" fill="#c9a36b" stroke="#1f2933" stroke-width="1.8"/><text class="c s" x="505" y="150">Growing medium: top</text><text class="c s" x="505" y="166">storage layer (2)</text>
 <rect x="400" y="188" width="210" height="80" fill="#9fb8d6" stroke="#1f2933" stroke-width="1.8"/><text class="c s" x="505" y="222">Drainage layer: bottom</text><text class="c s" x="505" y="238">storage layer (3)</text>
 <path class="f" d="M450 46V78"/><text class="s" x="400" y="40">P_atm + inflow runoff</text>
-<path class="f" d="M610 100H650"/><text class="s" x="656" y="104">surface overflow</text>
+<path class="f" d="M610 100H650"/><text class="s" x="656" y="104">surface runoff</text>
 <path class="f" d="M610 222H650"/><text class="s" x="656" y="226">bottom overflow</text>
 <path class="f" d="M505 268V300"/><text class="s" x="514" y="296">percolation or controlled</text><text class="s" x="514" y="310">runoff to GW (bioswale)</text>
 <text class="s" x="656" y="118">to SWDS</text><text class="s" x="656" y="240">to SWDS</text>
@@ -50,7 +50,7 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
 <rect x="34" y="386" width="20" height="12" fill="#8fbf1f"/><text class="s" x="60" y="396">Vegetated surface</text>
 <rect x="190" y="386" width="20" height="12" fill="#5a3a1a"/><text class="s" x="216" y="396">Growing medium</text>
 <rect x="340" y="386" width="20" height="12" fill="url(#gv)" stroke="#1f2933"/><text class="s" x="366" y="396">Gravel drainage layer</text>
-<text class="s" x="34" y="418">Uncontrolled runoff (surface and bottom overflow) goes to the stormwater system. A green roof is modelled the same way,</text>
-<text class="s" x="34" y="434">but its controlled runoff goes to the sewer instead of groundwater, and no surface ponding is allowed.</text>
-<text class="s" x="34" y="450">Conceptual redrawing for this documentation.</text>
+<text class="s" x="34" y="418">Uncontrolled runoff (surface runoff and bottom overflow) goes to the stormwater system in this example. A green roof uses</text>
+<text class="s" x="34" y="434">the same layers, with controlled runoff sent to the sewer. With the green-roof option each layer first fills to its capacity,</text>
+<text class="s" x="34" y="450">and a full growing medium does not push water back to the surface. Conceptual redrawing for this documentation.</text>
 </svg>

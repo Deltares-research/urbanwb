@@ -19,12 +19,33 @@ The CSV must have these case-sensitive column names:
 | `Ref.grass` | Reference grass evapotranspiration during the time step, $\mathrm{mm}$ |
 | `E_pot_OW` | Potential open-water evaporation during the time step, $\mathrm{mm}$ |
 
+`P_atm` is rainfall only. `E_pot_OW` limits the evaporation from interception
+storage on every surface, from open water and from a measure. `Ref.grass`
+drives transpiration from the root zone below unpaved land, and nothing else.
+
 Supply complete, numeric forcing values and a consistent time interval matching
 `timestep` in the neighbourhood file. The reader rejects missing values; it
 does not parse or validate the timestamps. The first row represents initial
 conditions: the simulation advances using forcing from the second row onward.
-Prepare and quality-check rainfall and evaporation externally. Long records
-are needed for credible estimates of rare events.
+
+### Preparing the forcing
+
+The model does not convert or check the forcing, so prepare it beforehand:
+
+- For `E_pot_OW`, use Penman open-water evaporation (Penman, 1948). If only
+  class-A pan evaporation is available, multiply it by $0.77$ (Linacre, 1994).
+- For `Ref.grass`, use Penman-Monteith or Makkink reference evapotranspiration
+  (Monteith, 1965; Makkink, 1957). The example forcing instead takes $0.8982$
+  times the open-water evaporation (Droogers, 2009).
+- Every value is a depth over one time step. To derive hourly values from
+  monthly totals, divide each total by the number of days in the month, then
+  spread each daily value evenly over the hours between sunrise and sunset,
+  with zero evaporation at night.
+- Use a record of 30 years or more, ending as recently as possible. Return
+  periods of rare events cannot be estimated from a short record.
+- Fill gaps and remove unrealistic values.
+
+The full references are listed on the [reference page](reference.qmd#references).
 
 ## Neighbourhood
 
@@ -38,17 +59,53 @@ conditions, soil, groundwater, sewers, and open water. Important settings are:
 | `area_type` | `0`: use fractions; `1`: use areas |
 | `pr_frac`, `cp_frac`, `op_frac`, `up_frac`, `ow_frac` | Surface fractions, summing to one when `area_type = 0` |
 | `tot_pr_area`, `tot_cp_area`, `tot_op_area`, `tot_up_area`, `tot_ow_area` | Surface areas, summing to `tot_area` when `area_type = 1` |
-| `discfrac_pr`, `discfrac_cp`, `discfrac_op` | Fractions of paved surfaces disconnected from sewers |
+| `discfrac_pr`, `discfrac_cp`, `discfrac_op` | Fractions of paved surfaces disconnected from sewers; their runoff flows to unpaved land |
+| `frac_pr_aboveGW`, `frac_ow_aboveGW` | Fractions of the roof area (buildings founded above the water table) and of the open water that lie above groundwater |
+| `intstorcap_pr`, `intstorcap_cp`, `intstorcap_op`, `intstorcap_up` | Interception capacities, $\mathrm{mm}$ |
+| `infilcap_op`, `infilcap_up` | Infiltration capacities, $\mathrm{mm\,d^{-1}}$ |
 | `soiltype`, `croptype` | Selectors for the bundled soil and vegetation tables |
-| `swds_frac` | Share of connected paved area assigned to stormwater drainage |
+| `swds_frac` | Share of connected paved area assigned to stormwater drainage; the rest has a mixed sewer |
+| `rainfall_swds_so`, `rainfall_mss_ow` | Rainfall thresholds for sewer overflow, $\mathrm{mm}$ per time step; see [sewers](model.qmd#sewers-and-open-water) |
+| `storcap_swds`, `storcap_mss` | Sewer storage capacities, $\mathrm{mm}$ |
 | `gwl_t0` | Initial groundwater level, $\mathrm{m\text{-}SL}$ (metres below surface level) |
 | `storcap_ow` | Open-water reference level in $\mathrm{mm}$; divided by $1000$ to obtain $\mathrm{m\text{-}SL}$ |
 
-Use a positive open-water area for the standard conceptual model. Surface
-fractions and areas describe the full study area, while derived groundwater
-and sewer areas depend on the surface fractions and configuration. Choose
-soil, storage, infiltration, and discharge parameters appropriate to the
-study area; example values are not universal design standards.
+Use a positive open-water area. The reader derives the other areas from the
+surface areas:
+
+- The unsaturated zone has the area of the unpaved land.
+- The groundwater area is the closed-paved, open-paved and unpaved area, plus
+  the parts of the roof area and the open water that lie above groundwater
+  (`frac_pr_aboveGW`, `frac_ow_aboveGW`). With `frac_ow_aboveGW = 0`, for
+  example, there is no groundwater below the open water.
+- The sewer area is the paved area that is not disconnected, divided between
+  the two systems by `swds_frac`.
+
+These areas matter because every storage and flux is a depth over the area of
+its own store. Choose soil, storage, infiltration, and discharge parameters
+appropriate to the study area; example values are not universal design
+standards.
+
+`soiltype` (1 to 21) and `croptype` (1 to 16) select rows from
+[`soilparameter.csv` and `etparameter.csv`](https://github.com/Deltares-research/urbanwb/tree/main/urbanwb/data).
+Together they set the thickness of the root zone and the moisture contents
+at the thresholds $h_1$ to $h_4$. The soil type sets the saturated
+conductivity and, per groundwater level, the equilibrium moisture content, the
+maximum capillary rise and the storage coefficient. The tables carry numbers
+only, without the names of the soils and crops.
+
+### Time step
+
+`timestep` is in seconds and must match the interval of the forcing. The
+example values assume one hour. When choosing another time step:
+
+- Recalculate `rainfall_swds_so` and `rainfall_mss_ow`, which are depths per
+  time step. Capacities given per day are converted by the model.
+- The root-zone calculation assumes twelve hours of daylight when it turns the
+  reference evapotranspiration of a step into a daily rate. With a daily time
+  step this halves the rate used to select the transpiration reduction point.
+- `getconstants` separates rainfall events by six time steps without rain,
+  which is six hours only for hourly data.
 
 ### Groundwater
 
@@ -83,8 +140,9 @@ q_ow_out_qh = [
 ```
 
 Levels are depths below the surface: a greater number means a lower water
-level. The relation interpolates between points; inspect the implementation
-when choosing behaviour outside the supplied range.
+level. The discharge is interpolated linearly between the points. It is zero
+at or below the lowest water level in the list, and above the highest level it
+is extrapolated along the first segment.
 
 ## Measure
 
