@@ -3,7 +3,7 @@
 [[repos]]
 repo = "builtin"
 hooks = [
-    { id = "check-added-large-files", args = ["--maxkb=10240"] },
+    { id = "check-added-large-files" },
     { id = "check-case-conflict" },
     { id = "check-yaml" },
     { id = "check-toml" },

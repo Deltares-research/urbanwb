@@ -26,8 +26,8 @@ prek install
 
 The hooks in [prek.toml](prek.toml) run Ruff linting with safe auto-fixes, Ruff
 formatting, file-format validation, and checks for whitespace, merge conflicts,
-private keys, case conflicts, and broken symlinks. The large-file limit is
-10 MiB to accommodate the existing model-input CSV files (up to about 8.4 MiB).
+private keys, case conflicts, and broken symlinks. Newly added files larger
+than 500 KiB are rejected; existing files and changes to them are not checked.
 Ruff uses the project's development environment and configuration.
 
 Hooks run on staged files when committing. If a hook modifies files, review
