@@ -64,11 +64,4 @@ secrets. The test jobs additionally have permission to request an OIDC identity
 token for Codecov. SonarQube integration and alignment of the legacy GitLab
 pipeline remain separate work.
 
-## Dependency updates
-
-[Dependabot](.github/dependabot.yml) checks Python dependencies monthly and
-groups version updates into a single pull request, following Ribasim's monthly
-update cadence. It uses uv to update the project dependencies and lockfile,
-including development dependencies. The configuration takes effect once it
-reaches the default branch. Updates require review and are not auto-merged.
-GitHub Actions versions are also checked monthly and grouped into a separate PR.
+[Dependabot](.github/dependabot.yml) opens grouped pull requests each month with updates to the Python dependencies and lockfile, and to the GitHub Actions versions.
