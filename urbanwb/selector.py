@@ -2,8 +2,8 @@ from importlib.resources import files
 
 import pandas as pd
 
-soilmatrix = pd.read_csv(files(__name__).joinpath("data/soilparameter.csv"))
-etmatrix = pd.read_csv(files(__name__).joinpath("data/etparameter.csv"))
+soilmatrix = pd.read_csv(files("urbanwb").joinpath("data/soilparameter.csv"))
+etmatrix = pd.read_csv(files("urbanwb").joinpath("data/etparameter.csv"))
 
 
 def et_selector(a, b):
