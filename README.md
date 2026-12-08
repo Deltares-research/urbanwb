@@ -40,4 +40,4 @@ prek run --all-files
 
 This command can modify existing files and report pre-existing lint problems.
 
-[Dependabot](.github/dependabot.yml) opens one grouped pull request per month with updates to the Python dependencies and lockfile.
+[Dependabot](.github/dependabot.yml) opens one grouped pull request per month with updates to the locked Python dependencies.
