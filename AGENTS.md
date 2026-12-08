@@ -25,11 +25,10 @@ Use Python 3.11 or newer, as declared in `pyproject.toml`, and install [uv](http
 uv python install 3.11
 uv sync --python 3.11 --extra dev
 uv run python -m pytest
-uv tool install prek
-prek run --all-files
+uv run prek run --all-files
 ```
 
-`prek run --all-files` runs the hooks in [prek.toml](prek.toml): Ruff linting with safe auto-fixes, Ruff formatting, and file checks such as TOML validation of the `.ini` model configurations and trailing whitespace. The hooks can modify files; review and stage those changes. Run `prek install` once to run them on every commit.
+`uv run prek run --all-files` runs the hooks in [prek.toml](prek.toml): Ruff linting with safe auto-fixes, Ruff formatting, and file checks such as TOML validation of the `.ini` model configurations and trailing whitespace. The hooks can modify files; review and stage those changes. Run `uv run prek install` once to run them on every commit.
 
 In VS Code, select the environment created by uv (`.venv\Scripts\python.exe` on Windows).
 

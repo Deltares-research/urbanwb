@@ -20,8 +20,7 @@ run these commands from the repository root:
 
 ```sh
 uv sync --python 3.11 --extra dev
-uv tool install prek
-prek install
+uv run prek install
 ```
 
 The hooks in [prek.toml](prek.toml) run Ruff linting with safe auto-fixes, Ruff
@@ -35,7 +34,7 @@ the changes, stage them again, and retry the commit. To check the entire
 repository manually:
 
 ```sh
-prek run --all-files
+uv run prek run --all-files
 ```
 
 This command can modify existing files and report pre-existing lint problems.
