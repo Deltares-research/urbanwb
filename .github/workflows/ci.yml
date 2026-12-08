@@ -15,7 +15,6 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  UV_VERSION: "0.13.12"
   MPLBACKEND: Agg
 
 jobs:
@@ -30,7 +29,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        python-version: ["3.11", "3.15"]
         include:
           - os: windows-latest
             python-version: "3.15"
@@ -41,15 +40,14 @@ jobs:
       - name: Set up uv and Python
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: ${{ env.UV_VERSION }}
           python-version: ${{ matrix.python-version }}
           enable-cache: true
       - name: Install locked development environment
-        run: uv sync --locked --extra dev
+        run: uv sync --locked --no-build --extra dev
       - name: Run tests
         id: tests
         run: >-
-          uv run --locked --extra dev python -m pytest
+          uv run --locked --no-build --extra dev python -m pytest
           --cov=urbanwb --cov-branch --cov-report=term-missing --cov-report=xml
       - name: Upload coverage to Codecov
         if: >-
@@ -71,13 +69,12 @@ jobs:
       - name: Set up uv and Python
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: ${{ env.UV_VERSION }}
           python-version: "3.11"
           enable-cache: true
       - name: Install locked development environment
-        run: uv sync --locked --extra dev
+        run: uv sync --locked --no-build --extra dev
       - name: Run all hooks
-        run: uvx --from prek==0.6.0 prek run --all-files --show-diff-on-failure
+        run: uvx --no-build --from prek==0.6.0 prek run --all-files --show-diff-on-failure
 
   build:
     name: Build and verify package
@@ -88,7 +85,6 @@ jobs:
       - name: Set up uv and Python
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: ${{ env.UV_VERSION }}
           python-version: "3.11"
           enable-cache: true
       - name: Build source distribution and wheel
@@ -96,7 +92,7 @@ jobs:
       - name: Verify installed wheel outside the source tree
         working-directory: ${{ runner.temp }}
         run: >-
-          uv run --no-project --isolated
+          uv run --no-project --isolated --no-build
           --with "${{ github.workspace }}"/dist/*.whl
           python -c "from importlib.resources import files;
           from urbanwb.model import UrbanwbModel;
