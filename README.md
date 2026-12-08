@@ -64,4 +64,4 @@ secrets. The test jobs additionally have permission to request an OIDC identity
 token for Codecov. SonarQube integration and alignment of the legacy GitLab
 pipeline remain separate work.
 
-[Dependabot](.github/dependabot.yml) opens grouped pull requests each month with updates to the Python dependencies and lockfile, and to the GitHub Actions versions.
+[Dependabot](.github/dependabot.yml) opens grouped pull requests each month with updates to the locked Python dependencies and to the GitHub Actions versions.
