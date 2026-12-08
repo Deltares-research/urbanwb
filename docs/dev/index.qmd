@@ -82,8 +82,9 @@ work.
 
 SonarQube Cloud analyses the repository for security issues and code quality
 through its automatic analysis, which needs no CI step or token. The analysis
-scope is configured in `.sonarcloud.properties`. A Deltares SonarQube Cloud
-administrator must import the repository and enable automatic analysis once.
+scope and the supported Python versions are configured in
+`.sonarcloud.properties`. SonarQube Cloud reads this file from the default
+branch, so changes to it take effect after they are merged to `main`.
 
 [Dependabot](https://github.com/Deltares-research/urbanwb/blob/main/.github/dependabot.yml)
 opens grouped pull requests each month with updates to the locked Python
