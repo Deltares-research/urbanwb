@@ -74,7 +74,7 @@ jobs:
       - name: Install locked development environment
         run: uv sync --locked --no-build --extra dev
       - name: Run all hooks
-        run: uvx --no-build --from prek==0.6.0 prek run --all-files --show-diff-on-failure
+        run: uvx --no-build prek run --all-files --show-diff-on-failure
 
   build:
     name: Build and verify package
