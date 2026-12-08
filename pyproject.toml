@@ -33,6 +33,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+ "prek",
  "pytest",
  "pytest-cov",
  "ruff",

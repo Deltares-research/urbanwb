@@ -50,9 +50,7 @@ jobs:
           uv run --locked --no-build --extra dev python -m pytest
           --cov=urbanwb --cov-branch --cov-report=term-missing --cov-report=xml
       - name: Upload coverage to Codecov
-        if: >-
-          ${{ !cancelled() && steps.tests.outcome != 'skipped' &&
-          matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11' }}
+        if: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11' }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           use_oidc: true
@@ -74,7 +72,7 @@ jobs:
       - name: Install locked development environment
         run: uv sync --locked --no-build --extra dev
       - name: Run all hooks
-        run: uvx --no-build prek run --all-files --show-diff-on-failure
+        run: uv run --locked --no-build --extra dev prek run --all-files --show-diff-on-failure
 
   build:
     name: Build and verify package
