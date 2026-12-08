@@ -31,5 +31,5 @@ running without a measure.
 
 ## Contributing
 
-See the [contributing guide](docs/contributing/index.qmd)
+See the [contributing guide](docs/dev/index.qmd)
 for the code layout, development checks, and documentation builds.

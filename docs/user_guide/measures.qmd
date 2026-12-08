@@ -10,9 +10,10 @@ documentation, not copies of the earlier wiki figures.
 
 ## Areas
 
-`tot_meas_area` is the footprint of the measure. Component-specific
-`*_meas_area` values describe the affected areas; the implementation checks
-the measure footprint against the surface component areas. In contrast,
+`tot_meas_area` is the footprint of the measure. The component-specific
+`*_meas_area` values state how much of each component the measure occupies.
+All nine of them (PR, CP, OP, UP, UZ, GW, SWDS, MSS and OW) must add up to
+`tot_meas_area`; otherwise the reader stops with an error. In contrast,
 `*_meas_inflow_area` describes the areas contributing runoff to the measure.
 These concepts need not be equal. Ensure that the areas and routing are
 physically consistent with the neighbourhood configuration.
@@ -32,13 +33,20 @@ Set `num_stor_lvl` to 1, 2, or 3:
 3. An interception layer, top storage and bottom storage.
 
 `runoff_to_stor_layer` selects the interception layer (`1`) or bottom layer
-(`3`) for incoming runoff. Layer capacities and initial storage are specified
-in $\mathrm{mm}$. Process switches control evaporation, transpiration,
-infiltration, and drainage. Bottom-layer discharge can be specified as a
-capacity or through a level and resistance. `greenroof_type_measure` selects
-the specialised green-roof calculation.
+(`3`) for incoming runoff. Use `3` only with two or more layers: a one-layer
+measure has no bottom layer, and the runoff sent to it is lost. Layer
+capacities and initial storage are specified in $\mathrm{mm}$.
 
-![The one-, two- and three-layer structures of a measure.](../assets/figures/measure-layers.svg){fig-alt="Three stacks of boxes: one interception layer; an interception layer above a bottom storage layer; and an interception layer above a top storage layer above a bottom storage layer. Arrows show precipitation in, evaporation out, and overflow or controlled outflow."}
+Of the process switches, `EV_evaporation` and `ET_transpiration` turn
+evaporation and transpiration on or off, and `btm_meas_transpiration` does
+the same for the bottom layer. `IN_infiltration`, `SD_delay` and `FD_pumping`
+have no effect. Percolation to groundwater is controlled by
+`connection_to_gw` and `limited_by_gwl`. With `btm_discharge_type`,
+bottom-layer discharge is specified as a capacity (`0`) or through a level and
+resistance (`1`). `greenroof_type_measure` selects the specialised green-roof
+calculation.
+
+![The one-, two- and three-layer structures of a measure.](../assets/figures/measure-layers.svg){fig-alt="Three stacks of boxes: one interception layer; an interception layer above a bottom storage layer; and an interception layer above a top storage layer above a bottom storage layer. Arrows show precipitation in, evaporation out, surface runoff from the interception layer, and overflow, controlled runoff and percolation from the bottom layer."}
 
 The `surf_runoff_meas_*`, `ctrl_runoff_meas_*`, and `overflow_meas_*`
 switches determine the destinations of surface runoff, controlled runoff,
@@ -59,6 +67,13 @@ use three layers to distinguish surface interception, a growing medium and
 underlying storage. These are conceptual starting points, not calibrated
 designs; check the process switches, routing and mass balance for each case.
 
-![A wet pond as a two-layer measure: a physical cross-section and its conceptualisation.](../assets/figures/wet-pond.svg){fig-alt="Left, a cross-section of a pond with a sealed bottom, an overflow and a controlled outlet at the drainage level. Right, the same pond as a pseudo interception layer above a bottom storage layer with a drainage level, controlled runoff and overflow."}
+In a two-layer measure that receives runoff in its interception layer, water
+moves down only while the bottom layer has free space. A full pond therefore
+spills as surface runoff, routed by the `surf_runoff_meas_*` switches, and not
+as bottom-layer overflow. The example measure file describes such a pond. It
+sends surface runoff to the stormwater sewer and controlled runoff to
+groundwater.
+
+![A wet pond as a two-layer measure: a physical cross-section and its conceptualisation.](../assets/figures/wet-pond.svg){fig-alt="Left, a cross-section of a pond with a sealed bottom, an overflow and a controlled outlet at the drainage level. Right, the same pond as a pseudo interception layer above a bottom storage layer with a drainage level and controlled runoff; when the pond is full, surface runoff leaves from the interception layer."}
 
 ![A bioswale as a three-layer measure: a physical cross-section and its conceptualisation. A green roof uses the same structure.](../assets/figures/bioswale.svg){fig-alt="Left, a cross-section of a vegetated swale beside a street, with a growing medium above a gravel drainage layer and a perforated drain. Right, the three layers with surface overflow, bottom overflow and controlled runoff or percolation."}

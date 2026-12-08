@@ -12,8 +12,7 @@ virtual environment:
 python -m pip install -e .
 ```
 
-For development, the repository README describes the locked uv environment,
-tests, and hooks.
+For development, see the [contributing guide](../docs/dev/index.qmd).
 
 ## Run the example
 

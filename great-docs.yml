@@ -5,13 +5,15 @@ user_guide: docs/user_guide
 site_url: https://deltares-research.github.io/urbanwb/
 sections:
   - title: Contributing
-    dir: docs/contributing
+    dir: docs/dev
     navbar_after: Reference
 source:
   branch: main
 reference:
   - title: Model execution
     contents:
+      - io.read_inputdata
+      - io.read_parameters
       - model.UrbanwbModel
       - runner.running
       - main.save_to_csv

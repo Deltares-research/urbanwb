@@ -18,9 +18,10 @@ storage the open water needs for a given discharge capacity and return period.
    ($\mathrm{mm\,d^{-1}}$ over the total area). When runoff exceeds the discharge capacity,
    the open-water level rises above its target level; this excess is the
    storage depth.
-2. Group the storage depths into events, separated by a dry gap of $6\,\mathrm{h}$
-   without storage depth. The baseline run determines the event boundaries,
-   which are reused for every other capacity.
+2. Group the storage depths into events. An event ends as soon as the
+   open-water level is back at its target level, even for a single time step.
+   The baseline run determines the event boundaries, which are reused for
+   every other capacity.
 3. Take the maximum storage depth of each event and rank the maxima from
    largest to smallest.
 4. Repeat for several discharge capacities.

@@ -15,6 +15,7 @@ depths or replacing a detailed hydraulic model.
 - [Model concepts](model.qmd): understand the reservoirs and their exchanges.
 - [Adaptation measures](measures.qmd): configure measure storage and routing.
 - [Results and scenarios](analysis.qmd): interpret output and batch simulations.
+- [SDF example](sdf-example.qmd): run a storage-discharge-frequency analysis.
 - [Reference](reference.qmd): locate the Python API and further resources.
 
 The original [Deltares public wiki](https://publicwiki.deltares.nl/spaces/AST/pages/137957361/Urban+Water+balance+model)

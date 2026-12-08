@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 416" role="img" aria-labelledby="t d">
 <title id="t">Layer structure of a measure</title>
-<desc id="d">Three stacks of boxes. A one-layer measure has an interception layer only. A two-layer measure adds a bottom storage layer. A three-layer measure has an interception layer, a top storage layer and a bottom storage layer. Examples are a blue roof, a wet pond and a bioswale or green roof.</desc>
+<desc id="d">Three stacks of boxes. A one-layer measure has an interception layer only. A two-layer measure adds a bottom storage layer. A three-layer measure has an interception layer, a top storage layer and a bottom storage layer. Arrows show precipitation and inflow runoff entering and evaporation leaving at the top, surface runoff leaving the interception layer, and overflow, controlled runoff and percolation leaving the bottom layer. Examples are a blue roof, a wet pond and a bioswale or green roof.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
 </defs>
@@ -9,14 +9,14 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
 .b{font-weight:700}.s{font-size:11.5px}.c{text-anchor:middle}
 .f{fill:none;stroke:#1f2933;stroke-width:1.8;marker-end:url(#a)}
 </style>
-<rect width="760" height="400" fill="#fff"/>
+<rect width="820" height="416" fill="#fff"/>
 <!-- 1 layer -->
 <text class="c b" x="130" y="40">1 layer</text>
 <path class="f" d="M105 70V104"/><text class="s" x="82" y="64">P</text>
 <path class="f" d="M155 104V70"/><text class="s" x="148" y="64">E</text>
 <rect x="55" y="105" width="150" height="50" fill="#bdeefa" stroke="#1f2933" stroke-width="1.8"/>
 <text class="c" x="130" y="135">Interception layer (1)</text>
-<path class="f" d="M205 130H245"/><text class="s" x="212" y="122">overflow</text>
+<path class="f" d="M205 130H245"/><text class="s" x="212" y="122">surface runoff</text>
 <text class="c s" x="130" y="190">Example: blue roof</text>
 <!-- 2 layers -->
 <text class="c b" x="380" y="40">2 layers</text>
@@ -26,8 +26,10 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
 <text class="c" x="380" y="130">Interception layer (1)</text>
 <rect x="305" y="145" width="150" height="70" fill="#9fb8d6" stroke="#1f2933" stroke-width="1.8"/>
 <text class="c" x="380" y="175">Bottom storage</text><text class="c" x="380" y="193">layer (3)</text>
-<path class="f" d="M455 190H495"/><text class="s" x="462" y="182">controlled</text>
-<path class="f" d="M380 215V248"/><text class="s" x="388" y="240">infiltration</text>
+<path class="f" d="M455 125H495"/><text class="s" x="462" y="117">surface runoff</text>
+<path class="f" d="M455 165H495"/><text class="s" x="462" y="157">overflow</text>
+<path class="f" d="M455 200H495"/><text class="s" x="462" y="192">controlled</text>
+<path class="f" d="M380 215V248"/><text class="s" x="388" y="240">percolation</text>
 <text class="c s" x="380" y="274">Example: wet pond,</text><text class="c s" x="380" y="290">rain barrel, infiltration box</text>
 <!-- 3 layers -->
 <text class="c b" x="630" y="40">3 layers</text>
@@ -39,12 +41,16 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
 <text class="c" x="630" y="166">Top storage layer (2)</text>
 <rect x="555" y="183" width="150" height="60" fill="#9fb8d6" stroke="#1f2933" stroke-width="1.8"/>
 <text class="c" x="630" y="210">Bottom storage</text><text class="c" x="630" y="228">layer (3)</text>
-<path class="f" d="M630 243V276"/><text class="s" x="638" y="268">controlled</text>
+<path class="f" d="M705 123H745"/><text class="s" x="712" y="115">surface runoff</text>
+<path class="f" d="M705 203H745"/><text class="s" x="712" y="195">overflow</text>
+<path class="f" d="M705 231H745"/><text class="s" x="712" y="223">controlled</text>
+<path class="f" d="M630 243V276"/><text class="s" x="638" y="268">percolation</text>
 <text class="c s" x="630" y="302">Example: bioswale,</text><text class="c s" x="630" y="318">green roof</text>
 <!-- key -->
-<rect x="20" y="340" width="720" height="48" fill="none" stroke="#1f2933"/>
+<rect x="20" y="340" width="780" height="64" fill="none" stroke="#1f2933"/>
 <rect x="34" y="354" width="20" height="12" fill="#bdeefa" stroke="#1f2933"/><text class="s" x="60" y="364">Interception (surface)</text>
 <rect x="212" y="354" width="20" height="12" fill="#c9a36b" stroke="#1f2933"/><text class="s" x="238" y="364">Top storage (growing medium)</text>
 <rect x="432" y="354" width="20" height="12" fill="#9fb8d6" stroke="#1f2933"/><text class="s" x="458" y="364">Bottom storage (drainage layer)</text>
 <text class="s" x="34" y="380">P: precipitation and inflow runoff.</text><text class="s" x="250" y="380">E: evaporation.</text><text class="s" x="350" y="380">Layer 2 is only used in three-layer measures.</text>
+<text class="s" x="34" y="396">Surface runoff, overflow and controlled runoff each go to the destinations set by their switches. Percolation goes to groundwater.</text>
 </svg>

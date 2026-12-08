@@ -62,7 +62,8 @@ in $\mathrm{mm\,d^{-1}}$ and converted to the configured time step.
 
 Unpaved land receives rainfall and area-weighted runoff from disconnected
 paved surfaces. Its infiltration is constrained by both the configured
-capacity and the water available in the root zone. Evaporation and
+capacity and the free storage in the root zone, including what can percolate
+on to groundwater within the time step. Evaporation and
 infiltration share the available surface water; excess can run to the
 measure or open water.
 
@@ -83,7 +84,7 @@ Transpiration is reduced when the root zone is too dry or too wet. The
 reduction coefficient is one between the transpiration reduction point and
 field capacity.
 
-![Illustrative transpiration reduction coefficient as a function of soil water pressure head.](../assets/figures/transpiration-reduction.svg){fig-alt="A trapezoid curve: zero below the wilting point, rising to one between h4 and h3, constant to field capacity h2, then falling to zero at saturation h1. A dashed line shows the shifted rising limb for high transpiration demand."}
+![Illustrative transpiration reduction coefficient as a function of root-zone moisture content.](../assets/figures/transpiration-reduction.svg){fig-alt="A trapezoid curve: zero below the wilting point, rising to one between h4 and h3, constant to field capacity h2, then falling to zero at saturation h1. A dashed line shows the shifted rising limb for high transpiration demand."}
 
 The thresholds depend on soil and crop properties; the drought-stress
 threshold also depends on potential transpiration. The figure is conceptual,
@@ -152,11 +153,12 @@ means a deeper bottom.
 
 ## Sewers and open water
 
-A mixed sewer carries wastewater and, when it rains, runoff. In heavy rain
-its capacity to the treatment plant is exceeded, and the excess is released
-to open water as overflow.
+A mixed sewer carries runoff from the connected paved surfaces to the
+treatment plant. Household wastewater is not simulated, so the sewer is empty
+in dry weather. In heavy rain its capacity to the treatment plant is exceeded,
+and the excess is released to open water as overflow.
 
-![A mixed sewer in dry weather and in heavy rain.](../assets/figures/mixed-sewer.svg){fig-alt="Two cross-sections of a street, house and combined sewer. In dry weather all flow goes to the treatment plant. In heavy rain the pipe is full, flow to the plant is limited, and the excess spills over a weir to the river or onto the street."}
+![A mixed sewer in dry weather and in heavy rain.](../assets/figures/mixed-sewer.svg){fig-alt="Two cross-sections of a street, house and combined sewer. In dry weather there is no runoff and the sewer is empty. In heavy rain the pipe is full, flow to the plant is limited, and the excess spills over a weir to the river or onto the street."}
 
 ![Open water (OW): the inflows and outflows of a canal.](../assets/figures/open-water.svg){fig-alt="A canal receiving rain, runoff from unpaved land, sewer outflow and overflow, measure runoff and groundwater drainage, and losing water by evaporation and discharge to outside water."}
 
@@ -174,9 +176,13 @@ thresholds and storage parameters, in $\mathrm{mm}$ per time step:
 
 | Capacity | Derived from |
 |---|---|
-| SWDS to OW | `rainfall_swds_so - intstorcap_cp - storcap_swds` |
-| MSS to OW | `rainfall_swds_so - intstorcap_cp - storcap_mss` |
-| MSS to outside | `rainfall_mss_ow - intstorcap_cp` |
+| `q_swds_ow_cap`, SWDS to OW | `rainfall_swds_so - intstorcap_cp - storcap_swds` |
+| `q_mss_out_cap`, MSS to outside | `rainfall_mss_ow - intstorcap_cp` |
+| `q_mss_ow_cap`, MSS in total | `rainfall_swds_so - intstorcap_cp - storcap_mss` |
+
+The mixed sewer first discharges to the treatment plant, up to
+`q_mss_out_cap`. Its discharge to open water is then limited to the
+difference `q_mss_ow_cap - q_mss_out_cap`.
 
 These settings reflect the conceptualisation used by the model, not a
 substitute for a site-specific sewer design. Review the input time step and

@@ -15,8 +15,8 @@ title: Reference
 | Event analysis | [`urbanwb.getconstants`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/getconstants.py), [`urbanwb.sdf_curve`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/sdf_curve.py) |
 | Shared helpers | [`urbanwb.selector`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/selector.py), [`urbanwb.gwlcalculator`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/gwlcalculator.py), [`urbanwb.setlogger`](https://github.com/Deltares-research/urbanwb/blob/main/urbanwb/setlogger.py) |
 
-Component classes and their
-method arguments are described in the Python source and docstrings. The
+Component classes and their method arguments are described in the
+[API reference](../reference/index.qmd). The
 annotated [example configuration files](https://github.com/Deltares-research/urbanwb/tree/main/examples/input)
 are the starting point for individual parameters and units.
 

@@ -87,6 +87,9 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#1f2933}
 <!-- disconnected runoff to UP -->
 <path class="fgm" d="M222 166C262 96 400 96 438 222"/><text class="c s" x="330" y="108" style="fill:#2e7d32">R_up</text>
 
+<!-- unpaved runoff to open water -->
+<path class="f" d="M600 238L638 256"/><text class="s" x="602" y="222">R_up_ow</text>
+
 <!-- runoff to the sewers: stubs and buses -->
 <path class="fb" d="M142 250V368M245 250V368M335 250V368M142 368H335"/>
 <path class="fbm" d="M240 368V400"/><text class="s" x="172" y="364" style="fill:#1f5fa8">R_swds</text>
@@ -94,7 +97,7 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#1f2933}
 <path class="frm" d="M330 384V400"/><text class="s" x="254" y="396" style="fill:#c0392b">R_mss</text>
 
 <!-- soil and groundwater exchange -->
-<path class="f" d="M462 236V282"/><text class="s w" x="469" y="270">I_uz</text>
+<path class="f" d="M462 236V282"/><text class="s w" x="469" y="270">I_up_uz</text>
 <path class="f" d="M405 250V306"/><text class="s w" x="411" y="304">P_op_gw</text>
 <path class="fd" d="M590 284V314"/><text class="s w" x="582" y="312" style="text-anchor:end">P_uz_gw</text>
 <path class="f" d="M690 308V290"/><text class="s w" x="697" y="320">D_gw_ow</text>
@@ -132,12 +135,12 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#1f2933}
 <rect x="294" y="740" width="16" height="10" fill="#bdeefa" stroke="#1f2933" stroke-dasharray="4 3"/><text x="316" y="749">Interception storage</text>
 <rect x="294" y="758" width="16" height="10" fill="url(#h)" stroke="#6b7785"/><text x="316" y="767">Semi-pervious layer</text>
 
-<line x1="570" y1="637" x2="590" y2="637" stroke="#1f2933" stroke-width="3"/><text x="598" y="641">P_atm, E_atm, T_atm, I_uz, P_*_gw,</text>
-<text x="598" y="656">S_gw_out, D_gw_ow, Q_ow_out</text>
+<line x1="570" y1="637" x2="590" y2="637" stroke="#1f2933" stroke-width="3"/><text x="598" y="641">P_atm, E_atm, T_atm, I_up_uz, P_*_gw,</text>
+<text x="598" y="656">R_up_ow, S_gw_out, D_gw_ow, Q_ow_out</text>
 <line x1="570" y1="672" x2="590" y2="672" stroke="#2e7d32" stroke-width="3"/><text x="598" y="676">R_up  disconnected runoff to UP</text>
 <line x1="570" y1="690" x2="590" y2="690" stroke="#1f5fa8" stroke-width="3"/><text x="598" y="694">R_swds, Q_swds_ow  stormwater</text>
 <line x1="570" y1="708" x2="590" y2="708" stroke="#c0392b" stroke-width="3"/><text x="598" y="712">R_mss, Q_mss_ow, Q_mss_out  mixed sewer</text>
-<line x1="570" y1="726" x2="590" y2="726" stroke="#1f2933" stroke-width="3" stroke-dasharray="6 4"/><text x="598" y="730">Overflow to open water (SOF)</text>
+<line x1="570" y1="726" x2="590" y2="726" stroke="#1f2933" stroke-width="3" stroke-dasharray="6 4"/><text x="598" y="730">Sewer overflow to open water (SO)</text>
 <text x="570" y="750">Levels are metres below surface (m-SL).</text>
 <text x="570" y="766">P_atm and E_atm act on every surface.</text>
 </g>

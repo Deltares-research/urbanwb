@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="t d">
 <title id="t">Wet pond as a two-layer measure</title>
-<desc id="d">Left: cross-section of a wet pond with a sealed bottom, sloping banks, an overflow and a controlled outlet at the drainage level. Right: its conceptualisation as a two-layer measure. A pseudo interception layer has no storage and infinite infiltration capacity, so all water enters the bottom storage layer, which has a drainage level, controlled runoff and overflow.</desc>
+<desc id="d">Left: cross-section of a wet pond with a sealed bottom, sloping banks, an overflow and a controlled outlet at the drainage level. Right: its conceptualisation as a two-layer measure. A pseudo interception layer has no storage and infinite infiltration capacity, so water enters the bottom storage layer while that has free space. The bottom layer has a drainage level and controlled runoff. Once it is full, the excess leaves the interception layer as surface runoff.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2933"/></marker>
 <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker>
@@ -39,7 +39,7 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
 <line x1="400" y1="200" x2="610" y2="200" stroke="#1f2933" stroke-dasharray="5 4"/><text class="s" x="408" y="216">drainage level (threshold)</text>
 <path class="f" d="M412 46V120"/><text class="s" x="412" y="40">P_atm + inflow runoff</text>
 <path class="f" d="M610 190H650"/><text class="s" x="656" y="194">controlled runoff</text>
-<path class="f" d="M610 140H650"/><text class="s" x="656" y="144">overflow (to SWDS)</text>
+<path class="f" d="M610 100H650"/><text class="s" x="656" y="96">surface runoff</text><text class="s" x="656" y="110">if full (to SWDS)</text>
 <text class="s" x="408" y="332">No percolation: the bottom is sealed.</text>
 <!-- legend -->
 <rect x="20" y="350" width="720" height="106" fill="#fff" stroke="#1f2933" stroke-width="1.5"/>
@@ -48,6 +48,6 @@ text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#1f2933}
 <rect x="150" y="384" width="20" height="12" fill="#6b7785"/><text class="s" x="176" y="394">Sealed bottom</text>
 <rect x="290" y="384" width="20" height="12" fill="#bdeefa" stroke="#1f2933"/><text class="s" x="316" y="394">Storage layer</text>
 <text class="s" x="34" y="416">Controlled runoff: slow drainage above the threshold. The higher the level, the faster it drains (set by a drainage resistance).</text>
-<text class="s" x="34" y="432">Overflow: uncontrolled runoff once the storage is full. Evaporation is limited by Penman evaporation.</text>
-<text class="s" x="34" y="448">Conceptual redrawing for this documentation.</text>
+<text class="s" x="34" y="432">Surface runoff: once the bottom layer is full, the excess stays in layer 1 and leaves from there.</text>
+<text class="s" x="34" y="448">Evaporation is limited by Penman evaporation. Conceptual redrawing for this documentation.</text>
 </svg>

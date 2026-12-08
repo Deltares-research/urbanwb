@@ -26,7 +26,8 @@ uv run --locked --extra docs great-docs preview
 ```
 
 The generated site is in `great-docs/_site/`. GitHub Actions builds the site
-on pull requests and publishes it on pushes to `main`.
+on pull requests and publishes it on pushes to `main`, or when the workflow is
+run manually on `main`.
 
 ## Git hooks
 
