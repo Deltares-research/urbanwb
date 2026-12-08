@@ -40,10 +40,4 @@ prek run --all-files
 
 This command can modify existing files and report pre-existing lint problems.
 
-## Dependency updates
-
-[Dependabot](.github/dependabot.yml) checks Python dependencies monthly and
-groups version updates into a single pull request, following Ribasim's monthly
-update cadence. It uses uv to update the project dependencies and lockfile,
-including development dependencies. The configuration takes effect once it
-reaches the default branch. Updates require review and are not auto-merged.
+[Dependabot](.github/dependabot.yml) opens one grouped pull request per month with updates to the Python dependencies and lockfile.

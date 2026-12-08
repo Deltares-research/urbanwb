@@ -8,6 +8,3 @@ updates:
       all-python-packages:
         patterns:
           - "*"
-    labels:
-      - "dependencies"
-      - "developer-experience"
