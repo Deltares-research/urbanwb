@@ -2,6 +2,21 @@ import numpy as np
 import pandas as pd
 import toml
 
+from urbanwb.measure import _validate_runoff_storage_layer
+
+
+def _validate_storage_configuration(num_stor_lvl, runoff_to_stor_layer, *, active):
+    if num_stor_lvl not in (1, 2, 3):
+        raise ValueError(
+            "Error: Number of storage levels can only be (1, 2 or 3) (integer)"
+        )
+    if runoff_to_stor_layer not in (1, 3):
+        raise ValueError(
+            "Error: runoff_to_stor_layer (Runoff from other areas into storage layer) can only be (1 or 3)"
+        )
+    if active:
+        _validate_runoff_storage_layer(num_stor_lvl, runoff_to_stor_layer)
+
 
 def read_parameter_measure(stat2_inp):
     """Reads parameters from the TOML-formated static form for measure.
@@ -206,15 +221,7 @@ def read_parameter_measure(stat2_inp):
     if len(check) != 0:
         print(check)
         raise ValueError("Error: Button Parameter can only be 0 or 1.")
-    if num_stor_lvl != 1 and num_stor_lvl != 2 and num_stor_lvl != 3:
-        # print(num_stor_lvl)
-        raise ValueError(
-            "Error: Number of storage levels can only be (1, 2 or 3) (integer)"
-        )
-    if runoff_to_stor_layer != 1 and runoff_to_stor_layer != 3:
-        raise ValueError(
-            "Error: runoff_to_stor_layer (Runoff from other areas into storage layer) can only be (1 or 3)"
-        )
+    _validate_storage_configuration(num_stor_lvl, runoff_to_stor_layer, active=choice)
 
     title = cf["title"]
     return {
@@ -534,15 +541,7 @@ def read_parameter_measure_csv(
     if len(check) != 0:
         print(check)
         raise ValueError("Error: Button Parameter can only be 0 or 1.")
-    if num_stor_lvl != 1 and num_stor_lvl != 2 and num_stor_lvl != 3:
-        # print(num_stor_lvl)
-        raise ValueError(
-            "Error: Number of storage levels can only be (1, 2 or 3) (integer)"
-        )
-    if runoff_to_stor_layer != 1 and runoff_to_stor_layer != 3:
-        raise ValueError(
-            "Error: runoff_to_stor_layer (Runoff from other areas into storage layer) can only be (1 or 3)"
-        )
+    _validate_storage_configuration(num_stor_lvl, runoff_to_stor_layer, active=choice)
 
     title = cf["title"]
     return {

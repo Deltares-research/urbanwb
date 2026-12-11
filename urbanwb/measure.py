@@ -1,3 +1,11 @@
+def _validate_runoff_storage_layer(num_stor_lvl, runoff_to_stor_layer):
+    if num_stor_lvl == 1 and runoff_to_stor_layer == 3:
+        raise ValueError(
+            "runoff_to_stor_layer=3 requires bottom storage. "
+            "Use runoff_to_stor_layer=1 for a one-layer measure."
+        )
+
+
 class Measure:
     """Creates an instance of Measure class with given initial states and properties, iterates sol() function to compute
     states and fluxes of measure at each time step.
@@ -6,7 +14,7 @@ class Measure:
         tot_meas_area (float): total area of measure [m^2]
         num_stor_lvl (int): predefined number of storage layers [1, 2 or 3]
         runoff_to_stor_layer (int): predefined selection at which measure layer runoff from other area is stored, inflow \
-        runoff can only take place at interception layer (1) or at bottom storage layer (3) [1 or 3]
+        runoff can take place at the interception layer (1) or at the bottom storage layer (3) when present
 
         # Active processes:
         EV_evaporation (int): predefined selection if evaporation from measure interception layer is possible (1) or not (0) [0 or 1]
@@ -115,6 +123,8 @@ class Measure:
         **kwargs,
     ):
         """Creates an instance of Measure class."""
+        if tot_meas_area != 0:
+            _validate_runoff_storage_layer(num_stor_lvl, runoff_to_stor_layer)
         self.tot_meas_area = tot_meas_area
         self.num_stor_lvl = num_stor_lvl
         self.runoff_to_stor_layer = runoff_to_stor_layer

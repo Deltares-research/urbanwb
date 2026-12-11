@@ -48,9 +48,10 @@ Set `num_stor_lvl` to 1, 2, or 3:
 3. An interception layer, top storage and bottom storage.
 
 `runoff_to_stor_layer` selects the interception layer (`1`) or bottom layer
-(`3`) for incoming runoff. Use `3` only with two or more layers: a one-layer
-measure has no bottom layer, and the runoff sent to it is lost. Layer
-capacities and initial storage are specified in $\mathrm{mm}$.
+(`3`) for incoming runoff. An active one-layer measure must use `1`.
+UrbanWB rejects `3` for that configuration because there is no bottom layer
+to receive the runoff. Layer capacities and initial storage are specified
+in $\mathrm{mm}$.
 
 Of the process switches, `EV_evaporation` and `ET_transpiration` turn
 evaporation and transpiration on or off, and `btm_meas_transpiration` does

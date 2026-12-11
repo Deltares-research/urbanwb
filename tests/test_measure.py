@@ -1,6 +1,14 @@
+from pathlib import Path
+
+import pandas as pd
 import pytest
+import toml
 
 from urbanwb.measure import Measure
+from urbanwb.read_parameter_measure import (
+    read_parameter_measure,
+    read_parameter_measure_csv,
+)
 
 
 def _measure_kwargs(**overrides):
@@ -79,6 +87,59 @@ def _measure_sol(m):
         gwl_prevt=1.0,
         delta_t=1 / 24,
     )
+
+
+@pytest.mark.parametrize("file_format", ["toml", "csv"])
+@pytest.mark.parametrize(
+    ("storage_levels", "runoff_layer", "active"),
+    [(1, 3, True), (1, 3, False), (1, 1, True), (2, 3, True), (3, 3, True)],
+)
+def test_measure_reader_requires_bottom_storage_for_runoff(
+    tmp_path, file_format, storage_levels, runoff_layer, active
+):
+    example = Path(__file__).resolve().parents[1] / "examples/input/ep_measure.ini"
+    config = toml.load(example)
+    config.update(
+        measure_applied=active,
+        num_stor_lvl=storage_levels,
+        runoff_to_stor_layer=runoff_layer,
+    )
+    if file_format == "toml":
+        path = tmp_path / "measure.ini"
+        path.write_text(toml.dumps(config), encoding="utf-8")
+        reader = read_parameter_measure
+        args = (path,)
+    else:
+        path = tmp_path / "measures.csv"
+        config.update(Ain_def=10, runoffcap_meas_soil_inherit=0)
+        pd.DataFrame([config], index=[1]).to_csv(path)
+        reader = read_parameter_measure_csv
+        args = (path, 1, {"tot_cp_area": 15950.0}, active)
+
+    if active and storage_levels == 1 and runoff_layer == 3:
+        with pytest.raises(
+            ValueError, match="runoff_to_stor_layer=3 requires bottom storage"
+        ):
+            reader(*args)
+    else:
+        result = reader(*args)
+        assert result["num_stor_lvl"] == storage_levels
+        assert result["runoff_to_stor_layer"] == runoff_layer
+        assert result["tot_meas_area"] == (1595.0 if active else 0.0)
+
+
+def test_active_measure_requires_bottom_storage_for_runoff():
+    with pytest.raises(
+        ValueError, match="runoff_to_stor_layer=3 requires bottom storage"
+    ):
+        Measure(**_measure_kwargs(num_stor_lvl=1, runoff_to_stor_layer=3))
+
+
+def test_inactive_measure_accepts_unused_runoff_layer():
+    measure = Measure(
+        **_measure_kwargs(tot_meas_area=0.0, num_stor_lvl=1, runoff_to_stor_layer=3)
+    )
+    assert _measure_sol(measure)["sum_r_meas"] == 0.0
 
 
 def test_measure_bottom_layer_produces_runoff_and_overflow():
