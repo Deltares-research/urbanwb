@@ -155,13 +155,16 @@ def read_parameters_exception(
         neighbourhood_pars_path (string): CSV with the parameters for the neighbourhood types
         measure_title (string): name of the measure
         neighbourhood_id (int): id of neighbourhood type
-        apply_measure (bool): _
+        apply_measure (bool): Must be False. Exception measures change the
+            catchment directly instead of applying a separate CSV measure.
 
     Returns:
         (dictionary): A dictionary of all necessary parameters to initialize a model
 
     """
-    # TODO consolidate with read_parameters above, or possibly eliminate
+    if apply_measure:
+        raise ValueError("Exception measures require apply_measure=False")
+
     cf = toml.load(stat1_inp, _dict=dict)
     # Edit the parameters in the catchment configuration accordingly to the neighbourhood type
     neighbourhood_pars = pd.read_csv(neighbourhood_pars_path)
@@ -192,7 +195,7 @@ def read_parameters_exception(
 
     parameter_base = read_parameter_base(cf)
     parameter_measure = read_parameter_measure_csv(
-        measures_path, measure_title, parameter_base, apply_measure
+        measures_path, None, parameter_base, apply_measure=False
     )
     parameter_measure["title"] = measures_exception[measure_title]["title"][0]
 

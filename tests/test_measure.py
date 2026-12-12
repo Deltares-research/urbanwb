@@ -214,3 +214,33 @@ def test_measure_bottom_flux_routes_to_distinct_destinations():
     res = _measure_sol(m)
     assert res["q_meas_ow"] == pytest.approx(res["runoff_btm_meas"] * btm / tot)
     assert res["q_meas_gw"] == pytest.approx(res["overflow_btm_meas"] * btm / tot)
+
+
+@pytest.mark.parametrize("title", ["Green roof", "42"])
+@pytest.mark.parametrize("active", [True, False])
+def test_exception_measure_never_applies_csv_row(tmp_path, monkeypatch, title, active):
+    from urbanwb import io
+
+    example = Path(__file__).resolve().parents[1] / "examples/input/ep_measure.ini"
+    config = toml.load(example)
+    config.update(Ain_def=10, runoffcap_meas_soil_inherit=0, runoff_to_stor_layer=1)
+    path = tmp_path / "measures.csv"
+    pd.DataFrame([config], index=[1]).to_csv(path)
+    neighbourhood = tmp_path / "neighbourhood.csv"
+    neighbourhood.write_text("id_type\n1\n", encoding="utf-8")
+    sheets = {title: pd.DataFrame({"title": [title]})}
+    monkeypatch.setattr(pd, "read_excel", lambda *args, **kwargs: sheets)
+    base = {
+        f"tot_{key}_area": 15950.0
+        for key in ["pr", "cp", "op", "up", "uz", "gw", "swds", "mss", "ow"]
+    }
+    monkeypatch.setattr(io, "read_parameter_base", lambda cf: base)
+
+    args = (str(example), path, "exceptions.xlsx", neighbourhood, title, 1)
+    if active:
+        with pytest.raises(ValueError, match="apply_measure=False"):
+            io.read_parameters_exception(*args, apply_measure=True)
+    else:
+        result = io.read_parameters_exception(*args, apply_measure=False)
+        assert result["title"] == title
+        assert result["tot_meas_area"] == 0.0
