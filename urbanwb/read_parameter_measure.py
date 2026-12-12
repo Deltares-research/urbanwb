@@ -295,7 +295,7 @@ def read_parameter_measure_csv(
 
     Args:
         measure_path: CSV with the parameters for the measures
-        measure_id: id of the measure, required to obtain the correct parameters from the table
+        measure_id: CSV measure ID, or None for an inactive placeholder.
         parameter_base: a dictionary containing the catchment parameters, often read before this function is called
     Returns:
         (dictionary): A dictionary of parameters for measure.
@@ -305,16 +305,10 @@ def read_parameter_measure_csv(
     # TODO remove hardcoded path
     cf = pd.read_csv(measure_path, index_col=0)
 
-    # Check whether an exception measure is implemented or not. If so, take the first measure as placeholder for the measure parameters. These will not be implemented.
-    try:
-        int(measure_id)
-        exception = False
-    except Exception:
-        exception = True
-
-    if exception:
+    if measure_id is None and not apply_measure:
+        # Exception measures only need an inactive row for the model schema.
         idx_meas = 0
-    elif not exception:
+    else:
         idx_meas = np.where(int(measure_id) == cf.index)[0][0]
 
     cf = cf.iloc[idx_meas]
