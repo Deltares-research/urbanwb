@@ -12,8 +12,8 @@ class SewerSystem:
         q_swds_ow_cap (float): discharge capacity of storm water drainage system (SWDS) to open water [mm/timestep]
         q_mss_out_cap (float): discharge capacity of combined sewer system (MSS) to waste water treatment plant (WWTP) [mm/timestep]
         q_mss_ow_cap (float): discharge capacity of combined sewer system (MSS) to open water [mm/timestep]
-        stor_swds_cap (float): predefined storage capacity of storm water drainage system (SWDS) [mm]
-        stor_mss_cap (float): predefined storage capacity of combined sewer system (MSS) [mm]
+        storcap_swds (float): predefined storage capacity of storm water drainage system (SWDS) [mm]
+        storcap_mss (float): predefined storage capacity of combined sewer system (MSS) [mm]
 
     """
 
@@ -91,8 +91,8 @@ class SewerSystem:
             * **q_swds_ow** -- Outflow from storm water drainage system to open water during current time step [mm]
             * **q_mss_out** -- Discharge from combined sewer system to Waste Water Treatment Plant (WWTP) during current time step [mm]
             * **q_mss_ow** -- Outflow from combined sewer system to open water during current time step [mm]
-            * **so_swds** -- Sewer overflow from storm water drainage system during current time step [mm]
-            * **so_mss** -- Sewer overflow from combined sewer system during current time step [mm]
+            * **so_swds_ow** -- Sewer overflow from storm water drainage system during current time step [mm]
+            * **so_mss_ow** -- Sewer overflow from combined sewer system during current time step [mm]
             * **stor_swds** -- Storage in storm water drainage system at the end of current time step [mm]
             * **stor_mss** -- Storage in combined sewer system at the end of current time step [mm]
 

@@ -63,7 +63,13 @@ class UnsaturatedZone:
         self.k_sat_uz = 10 * self.soil_prm[0]["k_sat"]
 
     def limit_capillary_rise(self, solution, p_uz_gw):
-        """Reduce capillary rise and update unsaturated-zone storage."""
+        """Reduce capillary rise and update unsaturated-zone storage.
+
+        Args:
+            solution (dict): unsaturated zone states and fluxes to update in place.
+            p_uz_gw (float): limited percolation to groundwater [mm]. Negative values indicate capillary rise.
+
+        """
         if p_uz_gw < solution["p_uz_gw"]:
             raise ValueError("Limited percolation cannot increase capillary rise.")
 
