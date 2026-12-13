@@ -19,15 +19,12 @@ class Measure:
         # Active processes:
         EV_evaporation (int): predefined selection if evaporation from measure interception layer is possible (1) or not (0) [0 or 1]
         ET_transpiration (int): predefined selection if evapotranspiration from measure is possible (1) or not (0) [0 or 1]
-        IN_infiltration (int): predefined selection if infiltration from measure is possible (1) or not (0) [0 or 1]
-        SD_delay (int): predefined selection if slow drainage from measure is possible (1) or not (0) [0 or 1]
-        FD_pumping (int): predefined selection if fast drainage from measure is possible (1) or not (0) [0 or 1]
-        # RTC_realtime (int): predefined selection if real-time-control release from measure is possible (1) or not (0) [0 or 1]
+        IN_infiltration (int): infiltration flag stored for compatibility. It has no effect on infiltration.
 
         # Interception layer:
         storcap_int_meas (float): predefined storage capacity of interception layer of measure [mm]
         infilcap_int_meas (float): predefined infiltration capacity of interception layer of measure [mm/d]
-        stor_int_meas_t0 (float): initial storage in interception layer of measure (at t=0) [mm]
+        intstor_meas_t0 (float): initial storage in interception layer of measure (at t=0) [mm]
 
         # Top storage layer:
         top_meas_area (float): predefined area of top storage layer of measure [m^2]
@@ -70,6 +67,7 @@ class Measure:
         surf_runoff_meas_Out (int): predefined definition of surface runoff from measure to outside water (0 = no, 1 = yes)
         ctrl_runoff_meas_Out (int): predefined definition of controlled runoff from measure to outside water (0 = no, 1 = yes)
         overflow_meas_Out (int): predefined definition of overflow from measure to outside water (0 = no, 1 = yes)
+        greenroof_type_measure (bool): use the green roof storage rules for the measure.
 
     """
 

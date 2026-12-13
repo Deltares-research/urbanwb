@@ -83,12 +83,17 @@ def batch_run_measure(
     """For one type of measure, run a batch of simulations with different values for one (or two) parameter(s)
 
     Args:
-    dyn_inp (string): the path of the inputdata of precipitation and evaporation
-    stat1_inp (string): the path of the static form of general parameters
-    stat2_inp (string): the path of the static form of measure parameters
-    dyn_out (string): the path of the output file of solutions
-    varkey (float): the key parameter to be updated
-    vararr (float): values to update varkey
+        dyn_inp (str): path to the precipitation and evaporation time series.
+        stat1_inp (str): path to the general parameter file.
+        stat2_inp (str): path to the measure parameter file.
+        dyn_out (str): path to the output CSV file.
+        varkey (str): name of the parameter to vary.
+        vararrlist1 (list): values for `varkey`, one per simulation.
+        correspvarkey (str, optional): name of a second parameter to vary.
+        vararrlist2 (list, optional): values for `correspvarkey`, paired in order with `vararrlist1`.
+        baseline_variable (str): output variable for the run without the measure.
+        variable_to_save (str): output variable for each measure run, scaled by the ratio of
+            measure area to measure inflow area.
 
     Usage:
     use in the cmd: python -m urbanwb.main batch_run_measure timeseries.csv stat1.ini stat2.ini results.csv storcap_btm_meas [20,30,40]

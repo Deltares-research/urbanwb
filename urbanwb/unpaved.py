@@ -6,7 +6,7 @@ class Unpaved:
     states and fluxes of unpaved at each time step.
 
     Args:
-        fin_intstor_up_t0: initial final remaining interception storage on unpaved (at t=0) [mm]
+        fin_intstor_up_t0 (float): initial interception storage on unpaved surfaces [mm]
         up_no_meas_area (float): area of unpaved without measure [m^2]
         up_meas_area (float): area of unpaved with measure [m^2]
         up_meas_inflow_area (float): measure inflow area from unpaved, i.e. runoff inflow area to measure from unpaved \

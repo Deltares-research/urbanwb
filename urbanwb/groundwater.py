@@ -76,7 +76,14 @@ class Groundwater:
         return gwl, gwl_sl
 
     def limit_recharge_from_open_water(self, solution, d_gw_ow, uz_no_meas_area):
-        """Limit recharge from open water and keep the groundwater balance closed."""
+        """Limit recharge from open water and keep the groundwater balance closed.
+
+        Args:
+            solution (dict): groundwater states and fluxes to update in place.
+            d_gw_ow (float): limited drainage to open water [mm]. Negative values indicate recharge.
+            uz_no_meas_area (float): area of the unsaturated zone without measures [m^2].
+
+        """
         previous_d_gw_ow = solution["d_gw_ow"]
         if d_gw_ow < previous_d_gw_ow - 1e-12:
             raise ValueError("Limited open-water recharge cannot increase recharge.")
@@ -143,8 +150,6 @@ class Groundwater:
 
             * **sum_p_gw** -- Sum of percolation from unsaturated zone and percolation from open paved to groundwater during current time step [mm]
             * **r_meas_gw** -- Inflow from measure (if applicable) to groundwater during current time step [mm]
-            * **gwl_up** -- First value in predefined lookup table above groundwater level at the end of previous time step [m-SL]
-            * **gwl_low** -- First value in predefined lookup table below groundwater level at the end of previous time step [m-SL]
             * **sc_gw** -- Storage coefficient of groundwater for current time step [-]
             * **h_gw** -- Groundwater level at the end of current time step [m-SL]
             * **s_gw_out** -- Downward seepage from shallow groundwater to deep groundwater during current time step [mm]

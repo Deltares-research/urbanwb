@@ -51,7 +51,15 @@ class UrbanwbModel:
         ref_grass,
         lst_prevt,
     ):
-        """Calculates storage, fluxes, coefficients and other related results at current time step."""
+        """Calculates storage, fluxes, coefficients and other related results at current time step.
+
+        Args:
+            p_atm (float): rainfall during the current time step [mm].
+            e_pot_ow (float): potential open water evaporation during the current time step [mm].
+            ref_grass (float): reference crop evapotranspiration during the current time step [mm].
+            lst_prevt (dict): previous values of `theta_uz`, `gwl` and `owl`.
+
+        """
         pr_sol = self.pavedroof.sol(p_atm=p_atm, e_pot_ow=e_pot_ow)
         cp_sol = self.closedpaved.sol(p_atm=p_atm, e_pot_ow=e_pot_ow)
         op_sol = self.openpaved.sol(
