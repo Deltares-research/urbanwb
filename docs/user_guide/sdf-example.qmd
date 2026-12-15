@@ -38,10 +38,9 @@ beyond the record adds further uncertainty.
 
 ## Run the example
 
-The cell below runs the baseline and three further capacities. It passes an
-explicit list of capacities because `arithmetic_progression=True` is currently
-broken ([#29](https://github.com/Deltares-research/urbanwb/issues/29)). Running
-the model takes about a minute.
+The cell below runs the baseline and three further capacities. The explicit
+list `[3, 4, 5, 6]` gives the same capacities as `q_list=[3, 6, 3]` with
+`arithmetic_progression=True`. Running the model takes about a minute.
 
 ```{python}
 #| label: run-sdf
