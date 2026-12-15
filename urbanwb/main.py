@@ -194,17 +194,27 @@ def batch_run_sdf(
         stat1_inp (string): the filename of the static form of general parameters
         stat2_inp (string): the filename of the static form of measure parameters
         dyn_out (string): the filename of the output file of solutions
-        q_list (float): a list of values to update "q_ow_out_cap"
+        q_list (list): explicit discharge capacities or [min, max, steps] for an arithmetic progression
         baseline_q (float): default baseline q is mean daily rainfall if baseline_q not explicitly defined
-        arithmetic_progression (bool): default is False meaning q_list is a list of random number; when explicitly
-        defined True, q_list is (min,max,steps)
+        arithmetic_progression (bool): if True, divide the range from min to max into a positive integer
+            number of equal steps, including both endpoints
 
     """
+    q_list = list(map(float, q_list))
+    if arithmetic_progression:
+        if len(q_list) != 3:
+            raise SystemExit("Please type in min, max, steps.")
+        start, stop, steps = q_list
+        if start >= stop:
+            raise SystemExit("min must be less than max.")
+        if not steps.is_integer() or steps <= 0:
+            raise SystemExit("steps must be a positive integer.")
+        q_list = np.linspace(start, stop, int(steps) + 1).tolist()
+    else:
+        q_list.sort()
+
     outdir = Path(dyn_out).parent
     outdir.mkdir(parents=True, exist_ok=True)
-
-    # ensure q_list are sorted floats
-    q_list = sorted(map(float, q_list))
 
     # TODO reduce printing
     # determine logfile name based on outputfile name
@@ -243,77 +253,37 @@ def batch_run_sdf(
     rank_database.append(k_base.ranking)
     # print(segment_marks)
     print("-----" * 8)
-    if not arithmetic_progression:  # if it is random number to type in.
-        if baseline_q not in q_list:
-            bisect.insort(q_list, baseline_q)
-        print(f"q value to batch run: {q_list}")
-        for q in q_list:
-            dict_param["q_ow_out_cap"] = q
-            msg1 = f"Running: pumping capacity from open water to outside is {q} mm/d over entire area"
-            print(msg1)
-            logger.info(msg1)
-            rv = running(input_data, dict_param)
-            wbc_statistics = rv[1]
-            # logging the water balance for entire model
-            logger.info(f"Entire model: {wbc_statistics[0]}")
-            # logging the water balance for measure itself
-            logger.info(f"Measure itself: {wbc_statistics[1]}")
-            # if measure is applied, logging the water balance for measure inflow area
-            if dict_param["tot_meas_area"] != 0:
-                logger.info(f"Measure inflow area: {wbc_statistics[2]}")
-            # if warning messages is not empty, logging the warning message
-            if len(wbc_statistics[3]) != 0:
-                logger.warning(wbc_statistics[3])
-            owl_data = pd.DataFrame(rv[0])["owl"]
-            k = SDF_curve2(segment_marks, owl_data, ow_level=dict_param["ow_level"])
-            rank_database.append(k.ranking)
-            msg2 = f"Maximum storage height above target water level over open water for Q = {q} mm/d is {k.ranking[0]:.4f} m"
-            print(msg2)
-            logger.info(msg2)
-            print("-----" * 8)
+    if baseline_q not in q_list:
+        bisect.insort(q_list, baseline_q)
+    print(f"q value to batch run: {q_list}")
+    for q in q_list:
+        dict_param["q_ow_out_cap"] = q
+        msg1 = f"Running: pumping capacity from open water to outside is {q} mm/d over entire area"
+        print(msg1)
+        logger.info(msg1)
+        rv = running(input_data, dict_param)
+        wbc_statistics = rv[1]
+        # logging the water balance for entire model
+        logger.info(f"Entire model: {wbc_statistics[0]}")
+        # logging the water balance for measure itself
+        logger.info(f"Measure itself: {wbc_statistics[1]}")
+        # if measure is applied, logging the water balance for measure inflow area
+        if dict_param["tot_meas_area"] != 0:
+            logger.info(f"Measure inflow area: {wbc_statistics[2]}")
+        # if warning messages is not empty, logging the warning message
+        if len(wbc_statistics[3]) != 0:
+            logger.warning(wbc_statistics[3])
+        owl_data = pd.DataFrame(rv[0])["owl"]
+        k = SDF_curve2(segment_marks, owl_data, ow_level=dict_param["ow_level"])
+        rank_database.append(k.ranking)
+        msg2 = f"Maximum storage height above target water level over open water for Q = {q} mm/d is {k.ranking[0]:.4f} m"
+        print(msg2)
+        logger.info(msg2)
+        print("-----" * 8)
 
-        name_of_index = [f"baseline_{baseline_q}", *q_list]
-        df = pd.DataFrame(rank_database, index=name_of_index)
-        df.T.to_csv(dyn_out, index=True)
-
-    else:  # if we type in an arithmetic progression
-        if len(q_list) != 3:
-            raise SystemExit("Please type in min, max, steps.")
-        q_list = list(
-            np.arange(q_list[0], q_list[1] + 1, (q_list[1] - q_list[0]) / q_list[2])
-        )
-        if baseline_q not in q_list:
-            bisect.insort(q_list, baseline_q)
-
-        print(f"q value to batch run are {q_list}")
-        for q in q_list:
-            dict_param["q_ow_out_cap"] = q
-            msg1 = f"Running: pumping capacity from open water to outside is {q} mm/d over entire area"
-            print(msg1)
-            logger.info(msg1)
-            rv = running(input_data, dict_param)
-            wbc_statistics = rv[1]
-            # logging the water balance for entire model
-            logger.info(f"Entire model: {wbc_statistics[0]}")
-            # logging the water balance for measure itself
-            logger.info(f"Measure itself: {wbc_statistics[1]}")
-            # if measure is applied, logging the water balance for measure inflow area
-            if dict_param["tot_meas_area"] != 0:
-                logger.info(f"Measure inflow area: {wbc_statistics[2]}")
-            # if warning messages is not empty, logging the warning message
-            if len(wbc_statistics[3]) != 0:
-                logger.warning(wbc_statistics[3])
-            owl_data = pd.DataFrame(rv[0])["owl"]
-            k = SDF_curve2(segment_marks, owl_data, ow_level=dict_param["ow_level"])
-            rank_database.append(k.ranking)
-            msg2 = f"Maximum storage height above target water level over open water for Q = {q} mm/d is {k.ranking[0]:.4f} m"
-            print(msg2)
-            logger.info(msg2)
-            print("-----" * 8)
-
-        name_of_index = [f"baseline_{baseline_q}", *list(q_list)]
-        df = pd.DataFrame(rank_database, index=name_of_index)
-        df.T.to_csv(dyn_out, index=True)
+    name_of_index = [f"baseline_{baseline_q}", *q_list]
+    df = pd.DataFrame(rank_database, index=name_of_index)
+    df.T.to_csv(dyn_out, index=True)
 
 
 if __name__ == "__main__":

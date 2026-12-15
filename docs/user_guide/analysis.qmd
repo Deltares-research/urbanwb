@@ -34,11 +34,14 @@ increase the discharge capacity. From the repository root:
 python -m urbanwb.main batch_run_sdf examples/input/ep_ts.csv examples/input/ep_neighbourhood.ini examples/input/ep_measure.ini results/sdf.csv --q_list="[4,5]" --baseline_q=3
 ```
 
-Capacities are in $\mathrm{mm\,d^{-1}}$ over the total model area. Without `baseline_q`, the
-code uses mean daily rainfall. `arithmetic_progression=True` is meant to
-interpret `q_list` as a start, stop and number of steps, but currently crashes
-([#29](https://github.com/Deltares-research/urbanwb/issues/29)); pass an
-explicit list of capacities instead. The baseline run determines
+Capacities are in $\mathrm{mm\,d^{-1}}$ over the total model area. To specify a
+range, pass `[min, max, steps]` with `--arithmetic_progression=True`. The
+minimum must be less than the maximum and the step count must be a positive
+integer. For example, `--q_list="[4,6,4]"` divides the range into four equal
+steps, giving five capacities of 4, 4.5, 5, 5.5 and 6.
+
+The batch also includes the baseline capacity if it is missing from the list.
+Without `baseline_q`, the code uses mean daily rainfall. The baseline run determines
 event boundaries, which are reused across capacity scenarios. Review those
 boundaries and the source before applying the output to frequency analysis.
 This method is intended for fixed discharge capacities, not a Q(h) setup.
