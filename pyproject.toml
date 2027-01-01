@@ -39,7 +39,7 @@ dev = [
  "ruff",
 ]
 docs = [
- "great-docs==0.17.0",
+ "great-docs==0.18.0",
 ]
 
 [project.urls]
